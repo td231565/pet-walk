@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "fg_forest_shared.png",
+      "idiom": "universal",
+      "scale": "1x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

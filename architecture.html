@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Walk — 產品規格、資料關係與技術架構</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-muted: #f0f3ec;
+      --border: #dce2d5;
+      --text: #1f2922;
+      --text-muted: #5a665d;
+      --accent: #4f7754;
+      --accent-soft: #e6efe7;
+      --accent-strong: #39593d;
+      --blue: #3b6ea5;
+      --blue-soft: #eaf1f8;
+      --amber: #9c6b21;
+      --amber-soft: #fbf3e4;
+      --purple: #6b5294;
+      --purple-soft: #f1edf8;
+      --shadow: 0 2px 10px rgba(31, 41, 34, 0.05);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.58;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tablist {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px clamp(10px, 4vw, 20px);
+      white-space: nowrap;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--accent-strong);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel[data-active="true"] {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .card .subtitle {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fafbf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      font-family: var(--font-sans);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .info-box ul,
+    .info-box ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .info-box li + li {
+      margin-top: 6px;
+    }
+
+    .roadmap details {
+      padding: 0;
+    }
+
+    .roadmap summary {
+      padding: 14px 20px;
+      border-radius: calc(var(--radius) - 1px);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .roadmap summary:hover {
+      background: var(--surface-muted);
+    }
+
+    .roadmap summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .roadmap ul {
+      padding: 4px 20px 18px 38px;
+    }
+
+    .info-box p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+    }
+
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .concept-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .concept-text {
+      flex: 1 1 360px;
+    }
+
+    .concept-preview {
+      flex: 0 0 220px;
+      background: #fafbf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .concept-preview img {
+      width: 100%;
+      max-width: 180px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .concept-preview figcaption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--surface-muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #2b3c2f;
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: #f5f7f3;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      color: #263329;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.5px solid;
+      display: inline-block;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Pet Walk v1 — 規格與架構文件</h1>
+        <p>iOS 原生（SwiftUI + SpriteKit + SwiftData）· 零 GPS 定位 · 零第三方套件</p>
+      </div>
+      <div class="tablist" role="tablist" aria-label="文件分頁切換">
+        <button class="tab-btn" role="tab" id="tab-prd" aria-controls="panel-prd" aria-selected="true" tabindex="0">PRD</button>
+        <button class="tab-btn" role="tab" id="tab-erd" aria-controls="panel-erd" aria-selected="false" tabindex="-1">關係圖</button>
+        <button class="tab-btn" role="tab" id="tab-arch" aria-controls="panel-arch" aria-selected="false" tabindex="-1">架構</button>
+        <button class="tab-btn" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1">未來擴充</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: PRD -->
+    <section id="panel-prd" class="panel" role="tabpanel" aria-labelledby="tab-prd" data-active="true">
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>1. 產品目標與核心原則 <span class="badge">v1 邊界</span></h3>
+          <ul>
+            <li><strong>平台與技術選型</strong>：v1 採純 iOS Swift 原生開發（單機本機運作）；未來若確定擴充至 Android 生態系，屆時再決定新增 Kotlin 版本或改以 Flutter 重寫。</li>
+            <li><strong>隱私與權限原則</strong>：不收集 GPS 軌跡與任何定位敏感資料，不串接外部天氣 API，不請求定位、行事曆或通知權限。</li>
+            <li><strong>開發與美術原則</strong>：以單人可獨立完成為前提，優先壓低美術製作與動畫維護成本。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>2. 第一屏（主畫面）UI 結構</h3>
+          <ul>
+            <li><strong>背景層（全螢幕）</strong>：預設森林使用固定的直式插畫，走路與跑步時由共用近景以不同速度水平捲動。</li>
+            <li><strong>角色層（中下方）</strong>：
+              <ul>
+                <li><strong>主角</strong>：長髮穿洋裝女性，置中或略偏左（v1 固定造型）。</li>
+                <li><strong>跟隨槽位 1（地面型）</strong>：跟隨於主角身後，必須永遠保持 1 隻跟隨中寵物（不可角色單獨走路）；完整流程首次啟動提供兔、貓、狗 3 顆蛋可選，v1 僅開放米克斯兔 1 顆並預設跟隨，後續僅能切換、不可取消跟隨。</li>
+                <li><strong>跟隨槽位 2（空中型）</strong>：主角斜上方空中預留版位，供未來飛行類動物使用。</li>
+              </ul>
+            </li>
+            <li><strong>頂部資訊區（HUD）</strong>：今日總步數、當前寵物名稱／時期標籤與成長進度條（例：<code>青年期 · 11,200 / 19,000 步</code>）。</li>
+            <li><strong>底部操作列</strong>：切換跟隨動物（開啟列表抽屜即時切換）、孵化／動物圖鑑（預留）、設定入口（齒輪）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. 視覺風格與 2D 拆件規範</h2>
+        <p class="subtitle">鎖定方案 A：2D 橫向視差捲動 ＋ 拆件骨架動畫，確保不同動作不變臉並保留未來換裝擴充性。</p>
+        <div class="concept-layout">
+          <div class="concept-text">
+            <ul>
+              <li><strong>美術風格</strong>：<strong>無描邊柔光立體風（Soft 2.5D / 霧面公仔質感）</strong>。無外框線、圓潤平滑幾何邊緣、左上方低對比霧面柔光漸層；禁止強反光、硬邊陰影與烘焙地面陰影（地面陰影由程式繪製半透明橢圓）。</li>
+              <li><strong>主角拆件</strong>：採 7 件拆件結構（統一朝右、關節圓弧重疊，具體檔名與圖層順序見「架構」分頁介面約定表），軀幹洋裝層預留未來換裝替換。</li>
+              <li><strong>寵物拆件</strong>：蛋為 <code>1</code> 張靜態圖（程式控制旋轉滾動）；幼年期～完全期為 <code>4～5</code> 件簡化拆件（<code>body</code>、<code>head</code>、<code>leg_back</code>、<code>leg_front</code>、<code>tail</code>）。</li>
+              <li><strong>森林與節慶背景</strong>：規劃 1 張預設森林與 7 張節慶插畫，沿用同一落腳高度、裁切基準及近景素材。</li>
+              <li><strong>產出策略</strong>：先製作最小風格樣本（主角 7 拆件 ＋ 米克斯兔蛋與幼年期 ＋ 森林背景）實機驗收，確認後補齊米克斯兔其餘 3 個成長期。</li>
+            </ul>
+          </div>
+          <figure class="concept-preview">
+            <img src="./assets/concepts/protagonist_draft.png" alt="主角設計初稿" />
+            <figcaption>已確認主角設計初稿<br><code>assets/concepts/protagonist_draft.png</code></figcaption>
+          </figure>
+          <figure class="concept-preview">
+            <img src="./assets/concepts/first_screen_mockup.png" alt="第一屏模擬圖" />
+            <figcaption>已確認第一屏 UI 模擬圖<br><code>assets/concepts/first_screen_mockup.png</code></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. 寵物陣容與成長門檻（v1 範圍）</h2>
+        <p class="subtitle">完整初始陣容為兔、貓、狗 3 條路線的 Lv0 基本款（米克斯兔、米克斯貓、米克斯狗）；<strong>v1 僅先開放米克斯兔（<code>rabbit_mix</code>）1 隻</strong>，首次啟動預設跟隨（米克斯貓與米克斯狗於 v1 跑通後依同規格補齊）。已累計步數保留於各寵物身上（詳細結算演算法見「關係圖」分頁）。</p>
+        <table>
+          <thead>
+            <tr>
+              <th>累計步數區間（暫定可調）</th>
+              <th>成長時期</th>
+              <th>外觀與呈現說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0 ~ 1,500</code></td>
+              <td>蛋</td>
+              <td>在主角身後滾動跟隨（靜態圖搭配程式旋轉彈跳呈現）</td>
+            </tr>
+            <tr>
+              <td><code>1,501 ~ 8,000</code></td>
+              <td>幼年期</td>
+              <td>專屬幼年外觀</td>
+            </tr>
+            <tr>
+              <td><code>8,001 ~ 19,000</code></td>
+              <td>青年期</td>
+              <td>專屬青年外觀</td>
+            </tr>
+            <tr>
+              <td><code>19,001 ~ 34,000</code></td>
+              <td>壯年期</td>
+              <td>專屬壯年外觀</td>
+            </tr>
+            <tr>
+              <td><code>34,001+</code></td>
+              <td>完全期</td>
+              <td>專屬完全期外觀（達到後外觀不再變化，持續記錄累計步數）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>5. 節慶特效規則與聖誕節範例</h3>
+          <ul>
+            <li><strong>寫死月份對照（整月生效，部分月份限定）</strong>：固定定義 7 個節慶月份（<code>2 月</code>農曆春節、<code>4 月</code>春季櫻花、<code>5 月</code>母親節、<code>6 月</code>端午節、<code>9 月</code>中秋節、<code>10 月</code>萬聖節、<code>12 月</code>聖誕節），不與實際農曆或月曆關聯，不設設定開關；其餘 <code>1、3、7、8、11 月</code>回傳 <code>nil</code> 維持一般森林草地。v1 先實作一般背景與 12 月聖誕節範本，其餘 6 個節慶後續依同規格補圖。</li>
+            <li><strong>固定場景光線</strong>。由本機月份選擇場景，光線隨插畫定稿。聖誕節、萬聖節可採夜景，端午節可採白天或正午。App 介面主題仍由設定獨立控制。</li>
+            <li><strong>現行 12 月場景</strong>。既有晴空和彩燈灌木固定顯示，聖誕插畫候選稿保留在 <code>assets/concepts/christmas-forest-day.png</code>，尚未套用。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>6. 設定頁規格</h3>
+          <p><strong>v1 設定頁範圍</strong></p>
+          <ul>
+            <li><strong>每日目標步數</strong>：使用者可自訂每日步數目標（預設 <code>8,000</code>）。</li>
+            <li><strong>手機授權管理</strong>：檢視 <code>HealthKit</code> 與 <code>CoreMotion</code> 權限狀態，並提供跳轉 iOS 系統設定頁入口。</li>
+            <li><strong>明確排除（v1 不做）</strong>：所有通知功能、節慶開關、保持螢幕恆亮、省電模式、資料重設。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 關係圖 -->
+    <section id="panel-erd" class="panel" role="tabpanel" aria-labelledby="tab-erd" data-active="false">
+      <div class="card">
+        <h2>SwiftData 資料表關聯與衍生規則</h2>
+        <p class="subtitle">跟隨中寵物由 <code>AppState.activePetId</code> 單一外鍵指定，避免多筆 <code>PetRecord</code> 同時處於跟隨狀態。</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 495" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pet Walk 資料表關係圖">
+            <defs>
+              <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f7754"/>
+              </marker>
+              <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9c6b21"/>
+              </marker>
+            </defs>
+
+            <!-- AppState Table -->
+            <g transform="translate(30, 40)">
+              <rect width="340" height="273" rx="10" fill="#ffffff" stroke="#4f7754" stroke-width="2"/>
+              <path d="M 0 10 Q 0 0 10 0 L 330 0 Q 340 0 340 10 L 340 44 L 0 44 Z" fill="#e6efe7"/>
+              <text x="16" y="27" font-size="15" font-weight="700" fill="#2b452f">AppState</text>
+              <text x="324" y="27" font-size="11.5" font-weight="600" text-anchor="end" fill="#4f7754">SwiftData · 單例</text>
+
+              <line x1="0" y1="44" x2="340" y2="44" stroke="#dce2d5"/>
+              <text x="16" y="72" font-size="13" font-weight="700" fill="#39593d">PK</text>
+              <text x="48" y="72" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">id: String</text>
+              <text x="324" y="72" font-size="11.5" text-anchor="end" fill="#5a665d">固定 "singleton"</text>
+
+              <line x1="16" y1="86" x2="324" y2="86" stroke="#eff2eb"/>
+              <text x="48" y="110" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">dailyStepGoal: Int</text>
+              <text x="324" y="110" font-size="11.5" text-anchor="end" fill="#5a665d">預設 8000</text>
+
+              <line x1="16" y1="124" x2="324" y2="124" stroke="#eff2eb"/>
+              <text x="48" y="148" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">totalLifetimeSteps: Int</text>
+              <text x="324" y="148" font-size="11.5" text-anchor="end" fill="#5a665d">預設 0（歷史總步數）</text>
+
+              <line x1="16" y1="162" x2="324" y2="162" stroke="#eff2eb"/>
+              <text x="48" y="186" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">lastSyncedDateKey: String</text>
+              <text x="324" y="186" font-size="11.5" text-anchor="end" fill="#5a665d">yyyy-MM-dd</text>
+
+              <line x1="16" y1="200" x2="324" y2="200" stroke="#eff2eb"/>
+              <text x="48" y="224" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">lastSyncedDaySteps: Int</text>
+              <text x="324" y="224" font-size="11.5" text-anchor="end" fill="#5a665d">首次授權基準</text>
+
+              <line x1="16" y1="238" x2="324" y2="238" stroke="#eff2eb"/>
+              <text x="16" y="260" font-size="13" font-weight="700" fill="#3b6ea5">FK</text>
+              <text x="48" y="260" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">activePetId: UUID</text>
+              <text x="324" y="260" font-size="11.5" text-anchor="end" fill="#3b6ea5">→ PetRecord.id（非空）</text>
+            </g>
+
+            <!-- PetRecord Table -->
+            <g transform="translate(550, 40)">
+              <rect width="390" height="311" rx="10" fill="#ffffff" stroke="#3b6ea5" stroke-width="2"/>
+              <path d="M 0 10 Q 0 0 10 0 L 380 0 Q 390 0 390 10 L 390 44 L 0 44 Z" fill="#eaf1f8"/>
+              <text x="16" y="27" font-size="15" font-weight="700" fill="#23486e">PetRecord</text>
+              <text x="374" y="27" font-size="11.5" font-weight="600" text-anchor="end" fill="#3b6ea5">SwiftData · v1 預設 1 筆（完整 3 筆）</text>
+
+              <line x1="0" y1="44" x2="390" y2="44" stroke="#dce2d5"/>
+              <text x="16" y="72" font-size="13" font-weight="700" fill="#3b6ea5">PK</text>
+              <text x="48" y="72" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">id: UUID</text>
+              <text x="374" y="72" font-size="11.5" text-anchor="end" fill="#5a665d">個體唯一鍵（支援放生紀念）</text>
+
+              <line x1="16" y1="86" x2="374" y2="86" stroke="#eff2eb"/>
+              <text x="48" y="110" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">breedId: String</text>
+              <text x="374" y="110" font-size="11.5" text-anchor="end" fill="#5a665d">"rabbit_mix"（v1；預留 cat_mix / dog_mix）</text>
+
+              <line x1="16" y1="124" x2="374" y2="124" stroke="#eff2eb"/>
+              <text x="48" y="148" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">species: String</text>
+              <text x="374" y="148" font-size="11.5" text-anchor="end" fill="#5a665d">路線大類 ("rabbit" / "cat" / "dog")</text>
+
+              <line x1="16" y1="162" x2="374" y2="162" stroke="#eff2eb"/>
+              <text x="48" y="186" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">tierLevel: Int</text>
+              <text x="374" y="186" font-size="11.5" text-anchor="end" fill="#5a665d">路線階級（v1 皆 0，預留分支）</text>
+
+              <line x1="16" y1="200" x2="374" y2="200" stroke="#eff2eb"/>
+              <text x="48" y="224" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">slotType: String</text>
+              <text x="374" y="224" font-size="11.5" text-anchor="end" fill="#5a665d">"ground"（預留 "air"）</text>
+
+              <line x1="16" y1="238" x2="374" y2="238" stroke="#eff2eb"/>
+              <text x="48" y="262" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">accumulatedSteps: Int</text>
+              <text x="374" y="262" font-size="11.5" text-anchor="end" fill="#5a665d">預設 0（唯一成長依據）</text>
+
+              <line x1="16" y1="276" x2="374" y2="276" stroke="#eff2eb"/>
+              <text x="48" y="298" font-size="13" font-family="ui-monospace, monospace" fill="#1f2922">createdAt: Date</text>
+              <text x="374" y="298" font-size="11.5" text-anchor="end" fill="#5a665d">建立時間</text>
+            </g>
+
+            <!-- Relationship: AppState.activePetId -> PetRecord.id -->
+            <path d="M 370 296 L 460 296 L 460 108 L 546 108" fill="none" stroke="#4f7754" stroke-width="2.2" marker-end="url(#arrow-solid)"/>
+            <rect x="394" y="182" width="132" height="40" rx="6" fill="#ffffff" stroke="#dce2d5"/>
+            <text x="460" y="199" font-size="11.5" font-weight="700" text-anchor="middle" fill="#39593d">1 : 1 指定跟隨中</text>
+            <text x="460" y="214" font-size="10.5" text-anchor="middle" fill="#5a665d">activePetId → id</text>
+
+            <!-- GrowthStage (Derived) -->
+            <g transform="translate(550, 385)">
+              <rect width="390" height="84" rx="10" fill="#fbf3e4" stroke="#9c6b21" stroke-width="1.8" stroke-dasharray="6 4"/>
+              <text x="16" y="28" font-size="14" font-weight="700" fill="#7a5114">GrowthStage（計算衍生，不入庫）</text>
+              <text x="16" y="50" font-size="12" fill="#5a4526">依 accumulatedSteps 即時換算 5 階段</text>
+              <text x="16" y="68" font-size="12" fill="#5a4526">調整門檻數值免做 DB 遷移（門檻見 PRD 分頁）</text>
+            </g>
+
+            <!-- Derived arrow PetRecord -> GrowthStage -->
+            <path d="M 745 351 L 745 381" fill="none" stroke="#9c6b21" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-dashed)"/>
+            <text x="756" y="371" font-size="11" font-weight="600" fill="#9c6b21">即時換算 stage</text>
+
+            <!-- HolidayTheme (Static) -->
+            <g transform="translate(30, 385)">
+              <rect width="340" height="84" rx="10" fill="#f1edf8" stroke="#6b5294" stroke-width="1.8" stroke-dasharray="6 4"/>
+              <text x="16" y="28" font-size="14" font-weight="700" fill="#4f3b70">HolidayTheme（寫死靜態對照表）</text>
+              <text x="16" y="50" font-size="12" fill="#4c435c">以月份 Int (1~12) 查表回傳 HolidayTheme?</text>
+              <text x="16" y="68" font-size="12" fill="#4c435c">非節慶月為 nil（一般背景），規格見 PRD</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#e6efe7;border-color:#4f7754;"></span>持久化資料表（SwiftData）</span>
+          <span class="legend-item"><span class="swatch" style="background:#fbf3e4;border-color:#9c6b21;border-style:dashed;"></span>衍生計算規則（不存 DB）</span>
+          <span class="legend-item"><span class="swatch" style="background:#f1edf8;border-color:#6b5294;border-style:dashed;"></span>靜態對照設定（不存 DB）</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>步數同步與防重算規則 <span class="badge">按日累計差值法</span></h3>
+          <ol>
+            <li><strong>首次授權基準</strong>：首次取得 <code>HealthKit</code> 授權當下，讀取「今日 00:00 至現在」步數寫入 <code>lastSyncedDaySteps</code>，只累計之後新增的步數。</li>
+            <li><strong>同日增量結算</strong>：每次開啟 App 或背景觸發同步時，查詢今日總步數，計算 <code>delta = max(0, current - lastSyncedDaySteps)</code>，於同一次 <code>ModelContext.save()</code> 交易中同時更新 <code>AppState.totalLifetimeSteps += delta</code> 與 <code>activePet.accumulatedSteps += delta</code>（達完全期後兩者皆照常累計不封頂）。</li>
+            <li><strong>跨日補算</strong>：若 <code>lastSyncedDateKey != todayKey</code>，先查詢昨日完整 24 小時步數，結清昨日尚未計入的尾數後，再將 <code>lastSyncedDaySteps</code> 歸零切換至今日。</li>
+            <li><strong>穿戴裝置補傳相容</strong>：統一透過 <code>HealthKit</code> <code>HKStatisticsQuery (.cumulativeSum)</code> 讀取每日去重總量，自動合併手機、Apple Watch、Garmin 等寫入 Apple 健康的裝置步數，不個別串接第三方裝置 SDK；即使穿戴裝置延遲才補傳歷史時段步數，仍會反映在當日總量中，不會漏算。</li>
+          </ol>
+        </div>
+
+        <div class="info-box">
+          <h3>切換寵物防錯機制 <span class="badge">原子結算</span></h3>
+          <ul>
+            <li><strong>必定有跟隨中寵物</strong>：完整流程首次啟動提供 3 顆蛋任選，v1 僅開放米克斯兔並預設設為 <code>activePetId</code>（不可取消跟隨，架構仍保留多寵物原子切換機制）。</li>
+            <li><strong>切換前強制結算</strong>：點擊切換寵物時，<code>StepSyncCoordinator</code> 必須先執行一次「同日增量結算」將既有未寫入步數記給原寵物與總步數，才更新 <code>AppState.activePetId</code>。</li>
+            <li>已累計於原寵物的 <code>accumulatedSteps</code> 永久保留，之後隨時切回可從原進度繼續成長。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 架構 -->
+    <section id="panel-arch" class="panel" role="tabpanel" aria-labelledby="tab-arch" data-active="false">
+      <div class="card">
+        <h2>iOS 專案技術架構與資料流</h2>
+        <p class="subtitle">單向資料流設計：系統感測層與資料層解耦，<code>SpriteKit</code> 場景僅透過狀態訂閱與素材約定進行繪製。</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pet Walk 技術架構圖">
+            <defs>
+              <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f7754"/>
+              </marker>
+              <marker id="flow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b6ea5"/>
+              </marker>
+            </defs>
+
+            <!-- Layer 1: System / Sensors -->
+            <rect x="20" y="18" width="940" height="92" rx="10" fill="#f0f3ec" stroke="#dce2d5"/>
+            <text x="36" y="40" font-size="12" font-weight="700" fill="#5a665d">1. 系統感測與本機環境層</text>
+
+            <rect x="36" y="50" width="285" height="48" rx="8" fill="#ffffff" stroke="#4f7754" stroke-width="1.5"/>
+            <text x="178" y="71" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2922">HealthKit</text>
+            <text x="178" y="88" font-size="11.5" text-anchor="middle" fill="#5a665d">手機 + 各穿戴裝置去重累計步數</text>
+
+            <rect x="347" y="50" width="285" height="48" rx="8" fill="#ffffff" stroke="#4f7754" stroke-width="1.5"/>
+            <text x="489" y="71" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2922">CoreMotion (CMMotionActivity)</text>
+            <text x="489" y="88" font-size="11.5" text-anchor="middle" fill="#5a665d">即時判斷待機 / 走路 / 跑步</text>
+
+            <rect x="658" y="50" width="286" height="48" rx="8" fill="#ffffff" stroke="#6b5294" stroke-width="1.5"/>
+            <text x="801" y="71" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2922">Foundation.Date</text>
+            <text x="801" y="88" font-size="11.5" text-anchor="middle" fill="#5a665d">本機月份</text>
+
+            <!-- Layer 2: Services -->
+            <rect x="20" y="138" width="940" height="96" rx="10" fill="#ffffff" stroke="#dce2d5"/>
+            <text x="36" y="160" font-size="12" font-weight="700" fill="#5a665d">2. 服務協調層（Services）</text>
+
+            <rect x="36" y="170" width="210" height="50" rx="8" fill="#e6efe7" stroke="#4f7754"/>
+            <text x="141" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#2b452f">HealthKitStepService</text>
+            <text x="141" y="208" font-size="11" text-anchor="middle" fill="#39593d">查詢指定日累計步數</text>
+
+            <rect x="268" y="170" width="225" height="50" rx="8" fill="#e6efe7" stroke="#4f7754"/>
+            <text x="380" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#2b452f">StepSyncCoordinator</text>
+            <text x="380" y="208" font-size="11" text-anchor="middle" fill="#39593d">差值計算 / 跨日 / 切換結算</text>
+
+            <rect x="515" y="170" width="220" height="50" rx="8" fill="#eaf1f8" stroke="#3b6ea5"/>
+            <text x="625" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#23486e">MotionStateService</text>
+            <text x="625" y="208" font-size="11" text-anchor="middle" fill="#3b6ea5">去抖動輸出 MotionState</text>
+
+            <rect x="757" y="170" width="187" height="50" rx="8" fill="#f1edf8" stroke="#6b5294"/>
+            <text x="850" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#4f3b70">HolidayTheme</text>
+            <text x="850" y="208" font-size="11" text-anchor="middle" fill="#6b5294">依月份選擇節慶場景</text>
+
+            <!-- Arrows L1 -> L2 -->
+            <line x1="141" y1="98" x2="141" y2="166" stroke="#4f7754" stroke-width="1.8" marker-end="url(#flow-arrow)"/>
+            <line x1="246" y1="195" x2="264" y2="195" stroke="#4f7754" stroke-width="1.8" marker-end="url(#flow-arrow)"/>
+            <line x1="560" y1="98" x2="560" y2="166" stroke="#3b6ea5" stroke-width="1.8" marker-end="url(#flow-blue)"/>
+            <line x1="850" y1="98" x2="850" y2="166" stroke="#4f7754" stroke-width="1.8" marker-end="url(#flow-arrow)"/>
+
+            <!-- Layer 3: Models & Rules -->
+            <rect x="20" y="262" width="470" height="92" rx="10" fill="#ffffff" stroke="#dce2d5"/>
+            <text x="36" y="284" font-size="12" font-weight="700" fill="#5a665d">3. 本機持久化與規則層（Models）</text>
+
+            <rect x="36" y="294" width="210" height="46" rx="8" fill="#fafbf9" stroke="#4f7754"/>
+            <text x="141" y="314" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2922">SwiftData Store</text>
+            <text x="141" y="330" font-size="11" text-anchor="middle" fill="#5a665d">AppState + PetRecord</text>
+
+            <rect x="262" y="294" width="212" height="46" rx="8" fill="#fbf3e4" stroke="#9c6b21"/>
+            <text x="368" y="314" font-size="13" font-weight="700" text-anchor="middle" fill="#7a5114">GrowthStage / Holiday</text>
+            <text x="368" y="330" font-size="11" text-anchor="middle" fill="#7a5114">階段換算與 7 個節慶對照</text>
+
+            <!-- Arrow L2 -> L3 -->
+            <line x1="380" y1="220" x2="380" y2="250" stroke="#4f7754" stroke-width="1.8"/>
+            <line x1="380" y1="250" x2="141" y2="250" stroke="#4f7754" stroke-width="1.8"/>
+            <line x1="141" y1="250" x2="141" y2="290" stroke="#4f7754" stroke-width="1.8" marker-end="url(#flow-arrow)"/>
+
+            <!-- Layer 4: UI & SpriteKit -->
+            <rect x="20" y="380" width="940" height="114" rx="10" fill="#ffffff" stroke="#4f7754" stroke-width="1.8"/>
+            <text x="36" y="402" font-size="12" font-weight="700" fill="#39593d">4. 介面與 2D 場景層（SwiftUI + SpriteKit）</text>
+
+            <rect x="36" y="414" width="320" height="66" rx="8" fill="#f0f3ec" stroke="#dce2d5"/>
+            <text x="196" y="435" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2922">SwiftUI Views</text>
+            <text x="196" y="454" font-size="11.5" text-anchor="middle" fill="#5a665d">MainWalkView（HUD + 底部操作列）</text>
+            <text x="196" y="470" font-size="11.5" text-anchor="middle" fill="#5a665d">PetPickerSheet · SettingsView</text>
+
+            <rect x="380" y="414" width="564" height="66" rx="8" fill="#e6efe7" stroke="#4f7754"/>
+            <text x="662" y="435" font-size="13.5" font-weight="700" text-anchor="middle" fill="#2b452f">SpriteKit — WalkScene</text>
+            <text x="662" y="454" font-size="11.5" text-anchor="middle" fill="#39593d">固定插畫 ＋ 共用近景捲動</text>
+            <text x="662" y="470" font-size="11.5" text-anchor="middle" fill="#39593d">CharacterRigNode · PetRigNode</text>
+
+            <!-- Arrows to L4 -->
+            <line x1="141" y1="340" x2="141" y2="410" stroke="#4f7754" stroke-width="1.8" marker-end="url(#flow-arrow)"/>
+            <line x1="625" y1="220" x2="625" y2="410" stroke="#3b6ea5" stroke-width="1.8" marker-end="url(#flow-blue)"/>
+            <line x1="850" y1="220" x2="850" y2="410" stroke="#4f7754" stroke-width="1.8" marker-end="url(#flow-arrow)"/>
+            <line x1="368" y1="340" x2="430" y2="410" stroke="#4f7754" stroke-width="1.6" marker-end="url(#flow-arrow)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>專案目錄結構</h3>
+          <pre>PetWalk/
+├── App/
+│   └── PetWalkApp.swift          # SwiftData ModelContainer 初始化
+├── Models/
+│   ├── AppState.swift            # 單例設定與同步錨點
+│   ├── PetRecord.swift           # 寵物紀錄
+│   ├── GrowthStage.swift         # 5 階段門檻計算
+│   └── HolidayTheme.swift        # 7 個節慶月靜態表（非節慶月為 nil）
+├── Services/
+│   ├── HealthKitStepService.swift
+│   ├── MotionStateService.swift
+│   └── StepSyncCoordinator.swift
+├── Scene/
+│   ├── WalkScene.swift           # 固定背景、近景捲動、節慶場景
+│   ├── CharacterRigNode.swift    # 主角 7 拆件骨架動畫
+│   └── PetRigNode.swift          # 蛋滾動 / 寵物拆件動畫
+├── Views/
+│   ├── MainWalkView.swift
+│   ├── PetPickerSheet.swift
+│   └── SettingsView.swift
+└── Resources/
+    └── Assets.xcassets           # 程式先放佔位圖，美術完成後同名替換</pre>
+        </div>
+
+        <div class="info-box">
+          <h3>程式與美術並行介面約定 <span class="badge">同名替換</span></h3>
+          <table>
+            <thead>
+              <tr>
+                <th>資產類別</th>
+                <th>約定命名規範</th>
+                <th>工程與替換契約</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>主角 7 拆件</td>
+                <td><code>hero_{part}</code><br><small>hair_back, leg_back, arm_back, torso_dress, leg_front, head_face, arm_front</small></td>
+                <td>程式先用幾何色塊建骨架與關節錨點；美術輸出透明 PNG 同名覆蓋</td>
+              </tr>
+              <tr>
+                <td>寵物蛋</td>
+                <td><code>pet_{breedId}_egg</code><br><small>例：<code>pet_rabbit_mix_egg</code></small></td>
+                <td>單張透明 PNG，中心錨點 <code>(0.5, 0.5)</code> 供旋轉滾動</td>
+              </tr>
+              <tr>
+                <td>寵物各期</td>
+                <td><code>pet_{breedId}_{stage}_{part}</code></td>
+                <td>對應 <code>PetRecord.breedId</code>，未來新增分支或同品種個體共用素材</td>
+              </tr>
+              <tr>
+                <td>背景 3 層</td>
+                <td><code>bg_far</code>、<code>bg_mid</code>、<code>bg_fore</code></td>
+                <td>水平無縫循環貼圖，高度比例對齊螢幕基準</td>
+              </tr>
+              <tr>
+                <td>節慶裝飾</td>
+                <td><code>holiday_{id}_particle</code><br><code>holiday_{id}_prop_{n}</code></td>
+                <td>粒子小貼圖 ＋ 中景靜態裝飾貼圖</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 4: 未來擴充 -->
+    <section id="panel-roadmap" class="panel" role="tabpanel" aria-labelledby="tab-roadmap" data-active="false" tabindex="0">
+      <div class="roadmap">
+        <details class="info-box" name="roadmap">
+          <summary>v2+</summary>
+          <ul>
+            <li><strong>美術調整</strong>。安排專門的美術討論，提升整體視覺的精緻度。</li>
+            <li><strong>節慶場景</strong>。豐富散步背景的節慶元素，例如在聖誕節場景加入聖誕樹、麋鹿與雪橇。</li>
+            <li><strong>背景音樂與音效</strong>。為散步場景搭配符合氛圍的背景音樂，並為寵物互動與事件加入相應音效。</li>
+            <li><strong>散步隨機事件</strong>：散步時機率性觸發隨機事件，可能獲得蛋、遇到鄰居打招呼（節慶加入特定角色，例如聖誕節多出聖誕老人或麋鹿）、讓本次散步轉換的金幣加倍，或獲得特殊道具。可領取的物品仍以點擊氣泡收取。是否需要讓使用者主動開始一趟散步，以及如何判定散步的起訖，仍待討論。</li>
+            <li><strong>寵物照顧</strong>。評估是否加入電子雞式互動，例如餵食、讓寵物睡覺或幫牠洗澡。</li>
+            <li><strong>主角紙娃娃換裝系統</strong>：替換 <code>torso_dress</code> 等拆件。</li>
+            <li><strong>第二類型跟隨動物</strong>：飛行類如鳥，配置於空中槽位 2。</li>
+            <li><strong>寵物樹（技能樹）</strong>：每條動物路線採階梯分支解鎖（例：兔路線由 Lv0 基本款 1 隻〔米克斯兔〕→ Lv1 2 隻〔垂耳兔、侏儒兔〕→ Lv2 3 隻〔道奇兔、獅子兔、安哥拉兔〕，單一路線共 6 隻；貓、狗路線採相同分支概念）。</li>
+            <li><strong>寵物放生與容量上限（Pool）</strong>：未來開放放生寵物、設定最大持有寵物數上限，並保留放生寵物的歷史紀念紀錄。</li>
+            <li><strong>同品種複數個體與重養機制</strong>：由 <code>PetRecord</code> 的 <code>UUID</code> 主鍵＋<code>breedId</code> 原生支援，包含滿級放生後用點數買回重養、透過散步隨機事件取得既有品種神秘蛋，以及孵出時的個體輕微變異（如配件色系、毛色微調或個性標籤）。</li>
+            <li><strong>步數點數貨幣</strong>：以既有 <code>totalLifetimeSteps</code> 作為不可消耗里程碑（解鎖空中槽位、寵物 Pool 上限、寵物樹層級資格）；v2 再透過 <code>SwiftData</code> Lightweight Migration 於 <code>AppState</code> 新增 <code>stepPoints</code> 與 <code>pointRemainderSteps</code>（依固定比例轉換，可由 v1 既有總步數回溯補發），用於點亮寵物樹分支品種與購買紙娃娃裝扮。</li>
+            <li><strong>點擊輕互動</strong>：點擊跟隨中的寵物時，隨機出現跳躍、愛心粒子或簡短對話泡泡等回饋。</li>
+            <li><strong>每週散步小卡</strong>：無 GPS 版回顧圖卡，內容含當月節慶背景、當週總步數（由 <code>HealthKit</code> 查詢）、使用者自選陪伴寵物，並開放透過 iOS <code>PhotosPicker</code> 選擇性加入 1 張本機照片（不請求完整相簿權限）。</li>
+            <li><strong>通知系統</strong>：v2 規劃：每日目標達成與成長階段通知，屆時再設計延遲應對方案。</li>
+            <li><strong>升級系統</strong>：行走步數依照（固定或動態）比例轉換成升級點數，再用點數幫目標寵物升級。</li>
+          </ul>
+        </details>
+
+        <details class="info-box" name="roadmap" open>
+          <summary>v1 Patch</summary>
+          <ul>
+            <li>移除時段調光，每套插畫自行決定光線。既有 12 月場景固定使用晴空與彩燈灌木。</li>
+            <li>微調預設森林配色，提高草地與樹叢的飽和度，讓天空的藍色更柔和。</li>
+            <li>調整遊戲內主角的外觀，使其更接近 PRD 裡的主角設計初稿。</li>
+            <li>改善夜間畫面的文字與背景對比。現在夜間畫面整體偏暗，文字不易辨識。</li>
+            <li>在設定頁加入 App 介面主題選項，可選 Light（淺色）、Dark（深色）或 System（跟隨系統）。</li>
+            <li>修正走路即時感應在切換分頁後可能中斷的問題。目前進入遊戲後，角色會即時反應走路動作，但開啟其他分頁再回來後，有時要重開遊戲才會恢復。返回散步畫面後應可立即恢復感應。</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(targetTab) {
+        tabs.forEach((tab) => {
+          const selected = tab === targetTab;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        panels.forEach((panel) => {
+          const active = panel.id === targetTab.getAttribute('aria-controls');
+          panel.setAttribute('data-active', String(active));
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          let nextIndex = null;
+          if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') nextIndex = 0;
+          if (e.key === 'End') nextIndex = tabs.length - 1;
+          if (nextIndex !== null) {
+            e.preventDefault();
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex]);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
