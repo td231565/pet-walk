@@ -50,7 +50,9 @@ struct MainWalkView: View {
 
     @State private var walkScene = WalkScene(size: CGSize(width: 393, height: 852))
     @State private var isShowingPetPicker = false
-    @State private var isShowingEncyclopediaAlert = false
+    @State private var isShowingWalkTools = false
+    @State private var equippedOutfit: HeroOutfit?
+    private let outfitPreference = HeroOutfitPreference(defaults: .standard)
     @State private var isShowingSettings = false
     @State private var fallbackAppState: AppState?
 
@@ -103,6 +105,7 @@ struct MainWalkView: View {
             }
         }
         .onAppear {
+            equippedOutfit = outfitPreference.restore(apply: walkScene.applyOutfit)
             syncScene()
         }
         .onChange(of: motionService.currentState) { _, _ in
@@ -149,10 +152,12 @@ struct MainWalkView: View {
                 )
             }
         }
-        .alert("敬請期待", isPresented: $isShowingEncyclopediaAlert) {
-            Button("確定", role: .cancel) {}
-        } message: {
-            Text("孵化與動物圖鑑功能尚未開放，敬請期待後續更新。")
+        .fullScreenCover(isPresented: $isShowingWalkTools, onDismiss: resumeWalkAfterSheet) {
+            WalkToolsView(equippedOutfit: $equippedOutfit) { outfit in
+                guard outfitPreference.equip(outfit, apply: walkScene.applyOutfit) else { return false }
+                equippedOutfit = outfit
+                return true
+            }
         }
     }
 
@@ -213,7 +218,7 @@ struct MainWalkView: View {
             return "0 / 1,500 步"
         }
         let formattedSteps = MainWalkStepFormatter.string(from: pet.accumulatedSteps)
-        if let cap = pet.growthStage.upperBoundSteps {
+        if let cap = pet.growthStage.progressTargetSteps {
             let formattedCap = MainWalkStepFormatter.string(from: cap)
             return "\(formattedSteps) / \(formattedCap) 步"
         } else {
@@ -248,16 +253,16 @@ struct MainWalkView: View {
             Spacer()
 
             Button {
-                isShowingEncyclopediaAlert = true
+                isShowingWalkTools = true
             } label: {
                 ZStack(alignment: .bottom) {
                     frostedButtonCircle
-                    Image(systemName: "book.closed.fill")
+                    Image(systemName: "hanger")
                         .font(.system(size: 23, weight: .semibold))
                         .foregroundStyle(palette.text)
                         .frame(width: 62, height: 62)
 
-                    Text("未開放")
+                    Text("散步工具")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(palette.secondaryText)
                         .padding(.horizontal, 6)
@@ -267,8 +272,8 @@ struct MainWalkView: View {
                 }
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("btn_encyclopedia")
-            .accessibilityLabel("孵化與動物圖鑑（未開放，敬請期待）")
+            .accessibilityIdentifier("btn_walk_tools")
+            .accessibilityLabel("散步工具")
 
             Spacer()
 

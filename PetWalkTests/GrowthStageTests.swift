@@ -9,32 +9,24 @@ final class GrowthStageTests: XCTestCase {
         XCTAssertEqual(GrowthStage.stage(for: 1500), .egg)
         XCTAssertEqual(GrowthStage.stage(for: 1501), .juvenile)
         XCTAssertEqual(GrowthStage.stage(for: 8000), .juvenile)
-        XCTAssertEqual(GrowthStage.stage(for: 8001), .youth)
-        XCTAssertEqual(GrowthStage.stage(for: 19000), .youth)
-        XCTAssertEqual(GrowthStage.stage(for: 19001), .prime)
-        XCTAssertEqual(GrowthStage.stage(for: 34000), .prime)
-        XCTAssertEqual(GrowthStage.stage(for: 34001), .final)
-        XCTAssertEqual(GrowthStage.stage(for: 100000), .final)
+        XCTAssertEqual(GrowthStage.stage(for: 9_999), .juvenile)
+        XCTAssertEqual(GrowthStage.stage(for: 10_000), .adult)
+        XCTAssertEqual(GrowthStage.stage(for: 34001), .adult)
+        XCTAssertEqual(GrowthStage.stage(for: 100000), .adult)
     }
 
     func testDisplayNamesAssetKeysAndUpperBounds() {
         XCTAssertEqual(GrowthStage.egg.displayName, "蛋")
-        XCTAssertEqual(GrowthStage.juvenile.displayName, "幼年期")
-        XCTAssertEqual(GrowthStage.youth.displayName, "青年期")
-        XCTAssertEqual(GrowthStage.prime.displayName, "壯年期")
-        XCTAssertEqual(GrowthStage.final.displayName, "完全期")
+        XCTAssertEqual(GrowthStage.juvenile.displayName, "幼年")
+        XCTAssertEqual(GrowthStage.adult.displayName, "成年")
 
         XCTAssertEqual(GrowthStage.egg.assetStageKey, "egg")
         XCTAssertEqual(GrowthStage.juvenile.assetStageKey, "juvenile")
-        XCTAssertEqual(GrowthStage.youth.assetStageKey, "youth")
-        XCTAssertEqual(GrowthStage.prime.assetStageKey, "prime")
-        XCTAssertEqual(GrowthStage.final.assetStageKey, "final")
+        XCTAssertEqual(GrowthStage.adult.assetStageKey, "adult")
 
         XCTAssertEqual(GrowthStage.egg.upperBoundSteps, 1500)
-        XCTAssertEqual(GrowthStage.juvenile.upperBoundSteps, 8000)
-        XCTAssertEqual(GrowthStage.youth.upperBoundSteps, 19000)
-        XCTAssertEqual(GrowthStage.prime.upperBoundSteps, 34000)
-        XCTAssertNil(GrowthStage.final.upperBoundSteps)
+        XCTAssertEqual(GrowthStage.juvenile.upperBoundSteps, 9_999)
+        XCTAssertNil(GrowthStage.adult.upperBoundSteps)
     }
 
     func testProgressBoundariesAndMidpoints() {
@@ -43,19 +35,11 @@ final class GrowthStageTests: XCTestCase {
         XCTAssertEqual(GrowthStage.progress(for: 750), 0.5, accuracy: 1e-6)
         XCTAssertEqual(GrowthStage.progress(for: 1500), 1.0, accuracy: 1e-6)
 
-        XCTAssertEqual(GrowthStage.progress(for: 1501), 1.0 / 6500.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.progress(for: 4750), 0.5, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.progress(for: 8000), 1.0, accuracy: 1e-6)
+        XCTAssertEqual(GrowthStage.progress(for: 1501), 1.0 / 8500.0, accuracy: 1e-6)
+        XCTAssertEqual(GrowthStage.progress(for: 5_750), 0.5, accuracy: 1e-6)
+        XCTAssertEqual(GrowthStage.progress(for: 9_999), 8499.0 / 8500.0, accuracy: 1e-6)
 
-        XCTAssertEqual(GrowthStage.progress(for: 8001), 1.0 / 11000.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.progress(for: 13500), 0.5, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.progress(for: 19000), 1.0, accuracy: 1e-6)
-
-        XCTAssertEqual(GrowthStage.progress(for: 19001), 1.0 / 15000.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.progress(for: 26500), 0.5, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.progress(for: 34000), 1.0, accuracy: 1e-6)
-
-        XCTAssertEqual(GrowthStage.progress(for: 34001), 1.0, accuracy: 1e-6)
+        XCTAssertEqual(GrowthStage.progress(for: 10_000), 1.0, accuracy: 1e-6)
         XCTAssertEqual(GrowthStage.progress(for: 100000), 1.0, accuracy: 1e-6)
     }
 }
@@ -142,14 +126,11 @@ final class PetRecordContainerTests: XCTestCase {
         rabbit.accumulatedSteps = 1501
         XCTAssertEqual(rabbit.growthStage, .juvenile)
 
-        rabbit.accumulatedSteps = 8001
-        XCTAssertEqual(rabbit.growthStage, .youth)
+        rabbit.accumulatedSteps = 9_999
+        XCTAssertEqual(rabbit.growthStage, .juvenile)
 
-        rabbit.accumulatedSteps = 19001
-        XCTAssertEqual(rabbit.growthStage, .prime)
-
-        rabbit.accumulatedSteps = 34001
-        XCTAssertEqual(rabbit.growthStage, .final)
+        rabbit.accumulatedSteps = 10_000
+        XCTAssertEqual(rabbit.growthStage, .adult)
 
         let cat = PetRecord(breedId: "cat_mix", species: "cat")
         XCTAssertEqual(cat.displayName, "米克斯貓")

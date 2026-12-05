@@ -24,9 +24,6 @@ final class HolidayThemeTests: XCTestCase {
         XCTAssertEqual(theme.month, 12)
         XCTAssertEqual(theme.displayName, "聖誕節")
 
-        XCTAssertNil(theme.particleTextureName)
-        XCTAssertNil(theme.particleSettings)
-        XCTAssertEqual(theme.propTextureNames, ["holiday_christmas_prop_1"])
     }
 
     func testYearAndDayIndependence() throws {

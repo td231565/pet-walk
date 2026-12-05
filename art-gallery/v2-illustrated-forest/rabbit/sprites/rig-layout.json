@@ -1,0 +1,199 @@
+{
+  "units": "source pixels",
+  "originConvention": "top-left source image coordinates; pivot is local to the cropped asset; SpriteKit rest position is (rect origin + pivot - stage origin) divided by pixels per rig point and Y inverted",
+  "suggestedPixelsPerRigPoint": 3.6,
+  "previewRotationDegrees": {
+    "head": 2,
+    "leg_front": 2.5,
+    "leg_back": 2.5,
+    "tail": 5
+  },
+  "stages": {
+    "egg": {
+      "file": "pet_rabbit_mix_egg.png",
+      "size": [
+        307,
+        368
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": "center"
+    },
+    "juvenile": {
+      "canvas": [
+        539,
+        680
+      ],
+      "origin": [
+        266,
+        667
+      ],
+      "layers": [
+        {
+          "part": "tail",
+          "file": "pet_rabbit_mix_juvenile_tail.png",
+          "z": 1,
+          "rect": [
+            22,
+            514,
+            123,
+            139
+          ],
+          "pivot": [
+            88,
+            65
+          ]
+        },
+        {
+          "part": "body",
+          "file": "pet_rabbit_mix_juvenile_body.png",
+          "z": 2,
+          "rect": [
+            64,
+            376,
+            417,
+            271
+          ],
+          "pivot": [
+            201,
+            153
+          ]
+        },
+        {
+          "part": "leg_back",
+          "file": "pet_rabbit_mix_juvenile_leg_back.png",
+          "z": 3,
+          "rect": [
+            109,
+            469,
+            247,
+            202
+          ],
+          "pivot": [
+            117,
+            51
+          ]
+        },
+        {
+          "part": "leg_front",
+          "file": "pet_rabbit_mix_juvenile_leg_front.png",
+          "z": 4,
+          "rect": [
+            291,
+            479,
+            202,
+            192
+          ],
+          "pivot": [
+            116,
+            64
+          ]
+        },
+        {
+          "part": "head",
+          "file": "pet_rabbit_mix_juvenile_head.png",
+          "z": 5,
+          "rect": [
+            56,
+            9,
+            474,
+            413
+          ],
+          "pivot": [
+            264,
+            385
+          ]
+        }
+      ]
+    },
+    "adult": {
+      "canvas": [
+        686,
+        940
+      ],
+      "origin": [
+        335,
+        926
+      ],
+      "layers": [
+        {
+          "part": "tail",
+          "file": "pet_rabbit_mix_adult_tail.png",
+          "z": 1,
+          "rect": [
+            26,
+            737,
+            145,
+            168
+          ],
+          "pivot": [
+            117,
+            86
+          ]
+        },
+        {
+          "part": "body",
+          "file": "pet_rabbit_mix_adult_body.png",
+          "z": 2,
+          "rect": [
+            83,
+            507,
+            538,
+            392
+          ],
+          "pivot": [
+            252,
+            231
+          ]
+        },
+        {
+          "part": "leg_back",
+          "file": "pet_rabbit_mix_adult_leg_back.png",
+          "z": 3,
+          "rect": [
+            139,
+            675,
+            295,
+            256
+          ],
+          "pivot": [
+            144,
+            75
+          ]
+        },
+        {
+          "part": "leg_front",
+          "file": "pet_rabbit_mix_adult_leg_front.png",
+          "z": 4,
+          "rect": [
+            370,
+            713,
+            246,
+            218
+          ],
+          "pivot": [
+            166,
+            60
+          ]
+        },
+        {
+          "part": "head",
+          "file": "pet_rabbit_mix_adult_head.png",
+          "z": 5,
+          "rect": [
+            49,
+            9,
+            628,
+            570
+          ],
+          "pivot": [
+            380,
+            538
+          ]
+        }
+      ]
+    }
+  }
+}

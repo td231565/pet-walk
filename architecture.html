@@ -228,6 +228,15 @@
       padding: 4px 20px 18px 38px;
     }
 
+    .roadmap-note {
+      border-top: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+
+    .roadmap .roadmap-note ul {
+      padding: 0 0 0 18px;
+    }
+
     .info-box p {
       margin: 0 0 10px;
       font-size: 0.9rem;
@@ -376,7 +385,7 @@
         <div class="info-box">
           <h3>2. 第一屏（主畫面）UI 結構</h3>
           <ul>
-            <li><strong>背景層（全螢幕）</strong>：預設森林使用固定的直式插畫，走路與跑步時由共用近景以不同速度水平捲動。</li>
+            <li><strong>背景層（全螢幕）</strong>：預設森林和雪地聖誕使用固定的直式插畫，移動時播放走路動畫，各場景的近景以固定走路速度水平捲動，停步時近景靜止。</li>
             <li><strong>角色層（中下方）</strong>：
               <ul>
                 <li><strong>主角</strong>：長髮穿洋裝女性，置中或略偏左（v1 固定造型）。</li>
@@ -384,8 +393,8 @@
                 <li><strong>跟隨槽位 2（空中型）</strong>：主角斜上方空中預留版位，供未來飛行類動物使用。</li>
               </ul>
             </li>
-            <li><strong>頂部資訊區（HUD）</strong>：今日總步數、當前寵物名稱／時期標籤與成長進度條（例：<code>青年期 · 11,200 / 19,000 步</code>）。</li>
-            <li><strong>底部操作列</strong>：切換跟隨動物（開啟列表抽屜即時切換）、孵化／動物圖鑑（預留）、設定入口（齒輪）。</li>
+            <li><strong>頂部資訊區（HUD）</strong>：今日總步數、當前寵物名稱、成長時期與成長進度條。</li>
+            <li><strong>底部操作列</strong>：切換跟隨動物、散步工具（首版提供人物衣櫥）、設定入口（齒輪）。</li>
           </ul>
         </div>
       </div>
@@ -398,9 +407,10 @@
             <ul>
               <li><strong>美術風格</strong>：<strong>無描邊柔光立體風（Soft 2.5D / 霧面公仔質感）</strong>。無外框線、圓潤平滑幾何邊緣、左上方低對比霧面柔光漸層；禁止強反光、硬邊陰影與烘焙地面陰影（地面陰影由程式繪製半透明橢圓）。</li>
               <li><strong>主角拆件</strong>：採 7 件拆件結構（統一朝右、關節圓弧重疊，具體檔名與圖層順序見「架構」分頁介面約定表），軀幹洋裝層預留未來換裝替換。</li>
-              <li><strong>寵物拆件</strong>：蛋為 <code>1</code> 張靜態圖（程式控制旋轉滾動）；幼年期～完全期為 <code>4～5</code> 件簡化拆件（<code>body</code>、<code>head</code>、<code>leg_back</code>、<code>leg_front</code>、<code>tail</code>）。</li>
-              <li><strong>森林與節慶背景</strong>：規劃 1 張預設森林與 7 張節慶插畫，沿用同一落腳高度、裁切基準及近景素材。</li>
-              <li><strong>產出策略</strong>：先製作最小風格樣本（主角 7 拆件 ＋ 米克斯兔蛋與幼年期 ＋ 森林背景）實機驗收，確認後補齊米克斯兔其餘 3 個成長期。</li>
+              <li><strong>主角定案</strong>。短頸與領口合在洋裝層，頭部遮住短頸上緣，前後腿在裙身後方。走路時肩與髖隨軀幹起伏，後腳在推蹬末段微抬腳跟。第三版精修髮束與洋裝布紋，洋裝採柔霧玫瑰粉（<code>#CF879B</code>），沿用七件拆件的尺寸與接合點。<a href="art-gallery/index.html#v3">第三版圖集定案素材</a> · <a href="art-gallery/index.html#v2-protagonist-joints">第二版接合紀錄</a>。</li>
+              <li><strong>寵物拆件</strong>。蛋使用 1 張靜態圖，由程式控制旋轉滾動。幼年與成年各使用 5 件拆件（<code>body</code>、<code>head</code>、<code>leg_back</code>、<code>leg_front</code>、<code>tail</code>）。</li>
+              <li><strong>森林與節慶背景</strong>：規劃 1 張預設森林與 7 張節慶插畫。沿用同一落腳高度、裁切基準與近景循環，按地表選擇素材。</li>
+              <li><strong>產出策略</strong>。先以米克斯兔蛋與幼年素材搭配主角和森林背景做實機驗收，再完成成年素材。</li>
             </ul>
           </div>
           <figure class="concept-preview">
@@ -416,11 +426,12 @@
 
       <div class="card">
         <h2>4. 寵物陣容與成長門檻（v1 範圍）</h2>
-        <p class="subtitle">完整初始陣容為兔、貓、狗 3 條路線的 Lv0 基本款（米克斯兔、米克斯貓、米克斯狗）；<strong>v1 僅先開放米克斯兔（<code>rabbit_mix</code>）1 隻</strong>，首次啟動預設跟隨（米克斯貓與米克斯狗於 v1 跑通後依同規格補齊）。已累計步數保留於各寵物身上（詳細結算演算法見「關係圖」分頁）。</p>
+        <p class="subtitle">v1 先開放米克斯兔（<code>rabbit_mix</code>），首次啟動預設跟隨。兔、貓、狗三條路線的基本款共用成長規格。每隻寵物保留各自的累計步數。</p>
+        <p>成長為蛋 → 幼年 → 成年。累計滿 10,000 步進入成年，App 使用第二版定案兔子。<a href="art-gallery/index.html#v2-rabbit">第二版圖集素材</a> · <a href="rabbit-three-stages-impact.md">素材格式與程式影響盤點</a></p>
         <table>
           <thead>
             <tr>
-              <th>累計步數區間（暫定可調）</th>
+            <th>累計步數區間</th>
               <th>成長時期</th>
               <th>外觀與呈現說明</th>
             </tr>
@@ -432,24 +443,14 @@
               <td>在主角身後滾動跟隨（靜態圖搭配程式旋轉彈跳呈現）</td>
             </tr>
             <tr>
-              <td><code>1,501 ~ 8,000</code></td>
-              <td>幼年期</td>
+              <td><code>1,501 ~ 9,999</code></td>
+              <td>幼年</td>
               <td>專屬幼年外觀</td>
             </tr>
             <tr>
-              <td><code>8,001 ~ 19,000</code></td>
-              <td>青年期</td>
-              <td>專屬青年外觀</td>
-            </tr>
-            <tr>
-              <td><code>19,001 ~ 34,000</code></td>
-              <td>壯年期</td>
-              <td>專屬壯年外觀</td>
-            </tr>
-            <tr>
-              <td><code>34,001+</code></td>
-              <td>完全期</td>
-              <td>專屬完全期外觀（達到後外觀不再變化，持續記錄累計步數）</td>
+              <td><code>10,000+</code>，無上限</td>
+              <td>成年</td>
+              <td>採用成年外觀，繼續累計步數。</td>
             </tr>
           </tbody>
         </table>
@@ -461,7 +462,7 @@
           <ul>
             <li><strong>寫死月份對照（整月生效，部分月份限定）</strong>：固定定義 7 個節慶月份（<code>2 月</code>農曆春節、<code>4 月</code>春季櫻花、<code>5 月</code>母親節、<code>6 月</code>端午節、<code>9 月</code>中秋節、<code>10 月</code>萬聖節、<code>12 月</code>聖誕節），不與實際農曆或月曆關聯，不設設定開關；其餘 <code>1、3、7、8、11 月</code>回傳 <code>nil</code> 維持一般森林草地。v1 先實作一般背景與 12 月聖誕節範本，其餘 6 個節慶後續依同規格補圖。</li>
             <li><strong>固定場景光線</strong>。由本機月份選擇場景，光線隨插畫定稿。聖誕節、萬聖節可採夜景，端午節可採白天或正午。App 介面主題仍由設定獨立控制。</li>
-            <li><strong>現行 12 月場景</strong>。既有晴空和彩燈灌木固定顯示，聖誕插畫候選稿保留在 <code>assets/concepts/christmas-forest-day.png</code>，尚未套用。</li>
+            <li><strong>現行 12 月場景</strong>。雪地聖誕村搭配覆雪碎石、枯草和松枝三組近景。預設森林循環使用四組近景。來源與歷史候選可在 <a href="art-gallery/index.html#v2">第二版圖集</a> 查看。</li>
           </ul>
         </div>
 
@@ -574,7 +575,7 @@
             <g transform="translate(550, 385)">
               <rect width="390" height="84" rx="10" fill="#fbf3e4" stroke="#9c6b21" stroke-width="1.8" stroke-dasharray="6 4"/>
               <text x="16" y="28" font-size="14" font-weight="700" fill="#7a5114">GrowthStage（計算衍生，不入庫）</text>
-              <text x="16" y="50" font-size="12" fill="#5a4526">依 accumulatedSteps 即時換算 5 階段</text>
+              <text x="16" y="50" font-size="12" fill="#5a4526">依 accumulatedSteps 即時換算 3 階段</text>
               <text x="16" y="68" font-size="12" fill="#5a4526">調整門檻數值免做 DB 遷移（門檻見 PRD 分頁）</text>
             </g>
 
@@ -604,7 +605,7 @@
           <h3>步數同步與防重算規則 <span class="badge">按日累計差值法</span></h3>
           <ol>
             <li><strong>首次授權基準</strong>：首次取得 <code>HealthKit</code> 授權當下，讀取「今日 00:00 至現在」步數寫入 <code>lastSyncedDaySteps</code>，只累計之後新增的步數。</li>
-            <li><strong>同日增量結算</strong>：每次開啟 App 或背景觸發同步時，查詢今日總步數，計算 <code>delta = max(0, current - lastSyncedDaySteps)</code>，於同一次 <code>ModelContext.save()</code> 交易中同時更新 <code>AppState.totalLifetimeSteps += delta</code> 與 <code>activePet.accumulatedSteps += delta</code>（達完全期後兩者皆照常累計不封頂）。</li>
+            <li><strong>同日增量結算</strong>：每次開啟 App 或背景觸發同步時，查詢今日總步數，計算 <code>delta = max(0, current - lastSyncedDaySteps)</code>，於同一次 <code>ModelContext.save()</code> 交易中同時更新 <code>AppState.totalLifetimeSteps += delta</code> 與 <code>activePet.accumulatedSteps += delta</code>。寵物進入最終成長階段後，兩者仍繼續累計。</li>
             <li><strong>跨日補算</strong>：若 <code>lastSyncedDateKey != todayKey</code>，先查詢昨日完整 24 小時步數，結清昨日尚未計入的尾數後，再將 <code>lastSyncedDaySteps</code> 歸零切換至今日。</li>
             <li><strong>穿戴裝置補傳相容</strong>：統一透過 <code>HealthKit</code> <code>HKStatisticsQuery (.cumulativeSum)</code> 讀取每日去重總量，自動合併手機、Apple Watch、Garmin 等寫入 Apple 健康的裝置步數，不個別串接第三方裝置 SDK；即使穿戴裝置延遲才補傳歷史時段步數，仍會反映在當日總量中，不會漏算。</li>
           </ol>
@@ -647,7 +648,7 @@
 
             <rect x="347" y="50" width="285" height="48" rx="8" fill="#ffffff" stroke="#4f7754" stroke-width="1.5"/>
             <text x="489" y="71" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2922">CoreMotion (CMMotionActivity)</text>
-            <text x="489" y="88" font-size="11.5" text-anchor="middle" fill="#5a665d">即時判斷待機 / 走路 / 跑步</text>
+            <text x="489" y="88" font-size="11.5" text-anchor="middle" fill="#5a665d">即時判斷移動或停步</text>
 
             <rect x="658" y="50" width="286" height="48" rx="8" fill="#ffffff" stroke="#6b5294" stroke-width="1.5"/>
             <text x="801" y="71" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2922">Foundation.Date</text>
@@ -707,7 +708,7 @@
 
             <rect x="380" y="414" width="564" height="66" rx="8" fill="#e6efe7" stroke="#4f7754"/>
             <text x="662" y="435" font-size="13.5" font-weight="700" text-anchor="middle" fill="#2b452f">SpriteKit — WalkScene</text>
-            <text x="662" y="454" font-size="11.5" text-anchor="middle" fill="#39593d">固定插畫 ＋ 共用近景捲動</text>
+            <text x="662" y="454" font-size="11.5" text-anchor="middle" fill="#39593d">固定插畫 ＋ 場景近景捲動</text>
             <text x="662" y="470" font-size="11.5" text-anchor="middle" fill="#39593d">CharacterRigNode · PetRigNode</text>
 
             <!-- Arrows to L4 -->
@@ -728,7 +729,7 @@
 ├── Models/
 │   ├── AppState.swift            # 單例設定與同步錨點
 │   ├── PetRecord.swift           # 寵物紀錄
-│   ├── GrowthStage.swift         # 5 階段門檻計算
+│   ├── GrowthStage.swift         # 三期門檻計算
 │   └── HolidayTheme.swift        # 7 個節慶月靜態表（非節慶月為 nil）
 ├── Services/
 │   ├── HealthKitStepService.swift
@@ -743,7 +744,8 @@
 │   ├── PetPickerSheet.swift
 │   └── SettingsView.swift
 └── Resources/
-    └── Assets.xcassets           # 程式先放佔位圖，美術完成後同名替換</pre>
+    ├── RabbitSprites/           # 11 張無損 WebP 與定位檔
+    └── Assets.xcassets           # 主角、場景及圖示</pre>
         </div>
 
         <div class="info-box">
@@ -759,8 +761,8 @@
             <tbody>
               <tr>
                 <td>主角 7 拆件</td>
-                <td><code>hero_{part}</code><br><small>hair_back, leg_back, arm_back, torso_dress, leg_front, head_face, arm_front</small></td>
-                <td>程式先用幾何色塊建骨架與關節錨點；美術輸出透明 PNG 同名覆蓋</td>
+                <td><code>hero_{part}</code><br><small>hair_back, leg_back, leg_front, arm_back, torso_dress, head_face, arm_front</small></td>
+                <td>透明 PNG 依左列順序由後往前疊放。洋裝層含短頸，前後腿以裙內的髖點旋轉，腳跟由 SpriteKit 網格變形。</td>
               </tr>
               <tr>
                 <td>寵物蛋</td>
@@ -773,18 +775,34 @@
                 <td>對應 <code>PetRecord.breedId</code>，未來新增分支或同品種個體共用素材</td>
               </tr>
               <tr>
-                <td>背景 3 層</td>
-                <td><code>bg_far</code>、<code>bg_mid</code>、<code>bg_fore</code></td>
-                <td>水平無縫循環貼圖，高度比例對齊螢幕基準</td>
+                <td>固定背景</td>
+                <td><code>bg_forest_default</code>、<code>bg_christmas_woodland</code></td>
+                <td>直式插畫填滿畫面，步道落腳點距底部 20%</td>
               </tr>
               <tr>
-                <td>節慶裝飾</td>
-                <td><code>holiday_{id}_particle</code><br><code>holiday_{id}_prop_{n}</code></td>
-                <td>粒子小貼圖 ＋ 中景靜態裝飾貼圖</td>
+                <td>循環近景</td>
+                <td><code>fg_forest_shared</code>、<code>fg_christmas_snow</code></td>
+                <td>透明素材按場景切換。森林四組，雪地三組。</td>
               </tr>
             </tbody>
           </table>
         </div>
+      </div>
+      <div class="info-box">
+        <h3>iPhone 實機更新</h3>
+        <pre><code>PETWALK_DEVICE_ID='E34770EE-2A3D-5CAF-811F-72A4339768EF'
+PETWALK_BUILD_DIR='/private/tmp/pet-walk-device-build'
+
+xcodebuild -runFirstLaunch -checkForNewerComponents &amp;&amp;
+xcodebuild \
+  -project '/Users/richard/Documents/projects/practice/pet-walk/PetWalk.xcodeproj' \
+  -scheme PetWalk \
+  -configuration Debug \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath "$PETWALK_BUILD_DIR" \
+  -allowProvisioningUpdates build &amp;&amp;
+xcrun devicectl device install app --device "$PETWALK_DEVICE_ID" \
+  "$PETWALK_BUILD_DIR/Build/Products/Debug-iphoneos/PetWalk.app"</code></pre>
       </div>
     </section>
     <!-- TAB 4: 未來擴充 -->
@@ -798,7 +816,8 @@
             <li><strong>背景音樂與音效</strong>。為散步場景搭配符合氛圍的背景音樂，並為寵物互動與事件加入相應音效。</li>
             <li><strong>散步隨機事件</strong>：散步時機率性觸發隨機事件，可能獲得蛋、遇到鄰居打招呼（節慶加入特定角色，例如聖誕節多出聖誕老人或麋鹿）、讓本次散步轉換的金幣加倍，或獲得特殊道具。可領取的物品仍以點擊氣泡收取。是否需要讓使用者主動開始一趟散步，以及如何判定散步的起訖，仍待討論。</li>
             <li><strong>寵物照顧</strong>。評估是否加入電子雞式互動，例如餵食、讓寵物睡覺或幫牠洗澡。</li>
-            <li><strong>主角紙娃娃換裝系統</strong>：替換 <code>torso_dress</code> 等拆件。</li>
+            <li><strong>寵物切換與命名</strong>。將寵物切換介面改為卡片式，每張卡片顯示寵物縮圖，並可為個別寵物取名。</li>
+            <li><strong>主角衣櫥</strong>。由散步畫面中間按鈕開啟，首版提供兩色洋裝。入口、分頁、換裝與素材需求見下方「散步工具與人物衣櫥」。</li>
             <li><strong>第二類型跟隨動物</strong>：飛行類如鳥，配置於空中槽位 2。</li>
             <li><strong>寵物樹（技能樹）</strong>：每條動物路線採階梯分支解鎖（例：兔路線由 Lv0 基本款 1 隻〔米克斯兔〕→ Lv1 2 隻〔垂耳兔、侏儒兔〕→ Lv2 3 隻〔道奇兔、獅子兔、安哥拉兔〕，單一路線共 6 隻；貓、狗路線採相同分支概念）。</li>
             <li><strong>寵物放生與容量上限（Pool）</strong>：未來開放放生寵物、設定最大持有寵物數上限，並保留放生寵物的歷史紀念紀錄。</li>
@@ -811,16 +830,111 @@
           </ul>
         </details>
 
+        <details class="info-box" id="roadmap-wardrobe" open>
+          <summary>散步工具與人物衣櫥</summary>
+          <section class="roadmap-note" aria-labelledby="wardrobe-navigation">
+            <h3 id="wardrobe-navigation">入口與分頁</h3>
+            <ul>
+              <li>散步畫面下方中央的「散步工具」按鈕開啟有返回鈕的獨立衣櫥頁面。左側可切換寵物，右側齒輪開啟設定。</li>
+              <li>頁面頂部預留同層分頁。「人物衣櫥」為預設分頁，「動物圖鑑」沿用中央按鈕原先預留的功能位置。分頁依功能可用狀態上線，首版可先提供衣櫥，圖鑑內容可用後再顯示切換列，孵化流程另行規劃。</li>
+              <li>切換分頁時保留各頁在本次開啟期間的狀態，關閉後回到原散步畫面。散步場景由主畫面持有，返回時依最新的移動狀態恢復顯示，步數與寵物進度沿用既有流程。</li>
+            </ul>
+          </section>
+          <section class="roadmap-note" aria-labelledby="wardrobe-flow">
+            <h3 id="wardrobe-flow">看服裝、試穿與套用</h3>
+            <ul>
+              <li>上方顯示固定比例的全身角色，下方以有名稱的縮圖列出「鼠尾草綠」與「柔霧玫瑰粉」（<code>#CF879B</code>）。兩色首版皆可直接使用。縮圖與全身預覽取自同一組服裝資源，使用相同站姿、背景與光線，便於比較。</li>
+              <li>進入時顯示目前穿著。點另一色只更新預覽，分別標示「已穿著」與目前試穿的選項。點「穿上」後更新散步畫面、保存選擇並顯示已穿著。未套用就關閉時捨棄試穿。當預覽與穿著相同時停用「穿上」。</li>
+              <li>以名稱、勾選和輔助朗讀表達選取狀態。支援 VoiceOver、動態字級與既有淺色及深色主題。大字級時服裝選項可改為直排，完整保留試穿及「穿上」操作。</li>
+            </ul>
+          </section>
+          <section class="roadmap-note" aria-labelledby="wardrobe-assets">
+            <h3 id="wardrobe-assets">服裝素材與本機偏好</h3>
+            <ul>
+              <li>以固定服裝 ID <code>sageGreen</code>、<code>dustyRose</code> 對應兩套素材。每套包含洋裝、前手與後手三件，讓袖子隨整套換色。沿用現有 <code>CharacterRigNode</code> 的七件骨架、畫布尺寸、透明輪廓、接合點及圖層順序。頭部、後髮與前後腿共用。</li>
+              <li>柔霧玫瑰粉沿用現行素材。換色前的鼠尾草綠原始洋裝、前手與後手已保存於<a href="art-gallery/index.html#v3">第三版圖集</a>的 <code>hero-sprites/sage-green/</code>。實作衣櫥時將三張原檔加入 App 資產，驗證領口、袖口、布紋及輪廓。先載入完整一套，再於同一畫面更新三張貼圖。載入不完整時維持現有穿著，顯示該款暫不可用。</li>
+              <li>在本機 <code>UserDefaults</code> 保存已套用的服裝 ID。首次開啟、舊版更新後缺少偏好，或讀到無法辨識的 ID 時，使用現行柔霧玫瑰粉。衣櫥與散步畫面共用這個穿著狀態，場景重建時讀取它，試穿選項只保存在衣櫥頁面。</li>
+              <li>未來可在同一服裝目錄新增款式及取得方式。若主角動畫改用離線渲染的整身影格，維持服裝 ID 和使用流程，由顯示層查找對應的影格組。</li>
+            </ul>
+          </section>
+          <section class="roadmap-note" aria-labelledby="wardrobe-implementation">
+            <h3 id="wardrobe-implementation">分階段實作計畫</h3>
+            <p>首版採現有七件骨架交付兩款常駐洋裝。散步工具、服裝 ID 與套用流程先完成，整身影格可在後續獨立替換。素材製作與入口開發可並行，兩款素材通過驗收後一起開放入口。</p>
+            <ol>
+              <li><strong>確認服裝目錄與美術交付。</strong>以 <code>dustyRose</code> 對應現有三張洋裝與手臂貼圖，為 <code>sageGreen</code> 新增三張同構的透明 PNG 至 <code>Assets.xcassets</code>。沿用洋裝 190 × 230、前手 76 × 160、後手 70 × 150 px，對齊畫布、透明留白與肩部接點。換色涵蓋布料、袖口、縫線與陰影，保留膚色。用圖集第三版的站姿和跨步對照領口、袖口與裙襬，並分別核對兩色在森林與雪地的辨識度。<a href="art-gallery/index.html#v3">第三版圖集</a> · <a href="PetWalk/Scene/CharacterRigNode.swift">拆件規格（第 32 行）</a></li>
+              <li><strong>建立服裝載入與套用。</strong>以單一目錄管理穩定 ID、顯示名稱與三張資產名稱。新增服裝專用載入結果，三張全部存在才回傳整組。<code>WalkScene</code> 提供獨立的服裝套用入口，轉交給 <code>CharacterRigNode</code>。後者在主執行緒確認三個目標節點齊備後，同一次更新寫入三張貼圖。保留節點、尺寸、錨點、圖層和目前的 <code>SKAction</code>。同一服裝重送時直接沿用。把已載入的完整套組留在記憶體供首版兩款重用，避免在每影格或步數更新時讀取資產。<a href="PetWalk/Scene/WalkScene.swift">場景更新（第 101 行）</a> · <a href="PetWalk/Scene/CharacterRigNode.swift">人物動畫與節點（第 68 行）</a></li>
+              <li><strong>建立偏好讀取與回退。</strong>建議使用 <code>equippedOutfitID</code> 作為 <code>UserDefaults</code> 的字串鍵，由主畫面管理有效穿著與場景的同步，測試使用獨立的 defaults suite。首次進入、偏好缺失、未知 ID 或已存款式資源缺失時，先以可載入的 <code>dustyRose</code> 建立場景和衣櫥；讀取回退期間保留原始偏好值，玩家成功套用後才寫入。粉紅預設款完整載入是交付門檻。若測試注入連預設款也缺失的情境，停用換裝並保留已可顯示的場景，避免寫入失效值。</li>
+              <li><strong>接上散步工具與衣櫥。</strong>建議由 <code>MainWalkView</code> 以 <code>fullScreenCover</code> 開啟 <code>WalkToolsView</code>，提供明確返回按鈕，保留主畫面持有的 <code>WalkScene</code>。<code>WardrobeView</code> 的試穿選擇屬於本次開啟的頁面狀態，圖鑑上線後由散步工具容器保留分頁狀態。全身圖與縮圖共用已驗證的套組和固定站姿，可沿用骨架排版產生靜態預覽並快取，避免每張卡片各自運行 <code>SKScene</code>。沿用 <code>AppPalette</code>，以文字、勾選和 VoiceOver 值表達狀態，大字級下允許直排與捲動。<a href="PetWalk/Views/MainWalkView.swift">現有入口（第 224 行）</a> · <a href="PetWalk/Views/AppAppearance.swift">外觀支援</a></li>
+              <li><strong>接通套用與返回流程。</strong>點「穿上」後，依序確認套組、更新現有場景、保存 ID，再更新「已穿著」標示。按下後留在衣櫥。套用失敗時保留原三張貼圖與偏好，提示該款暫不可用。關閉時捨棄本次仍未套用的試穿，使用主畫面既有的散步恢復流程，重讀最新移動狀態並刷新場景。衣櫥停留期間沿用 App 既有前景／背景生命週期，返回時也沿用既有步數同步觸發條件。<a href="PetWalk/Views/MainWalkView.swift">散步恢復流程（第 309 行）</a> · <a href="PetWalk/App/PetWalkApp.swift">App 生命週期（第 65 行）</a></li>
+            </ol>
+          </section>
+          <section class="roadmap-note" aria-labelledby="wardrobe-impact">
+            <h3 id="wardrobe-impact">影響範圍</h3>
+            <table>
+              <thead>
+                <tr><th scope="col">範圍</th><th scope="col">首版變更與回歸重點</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">主畫面與導航</th>
+                  <td>將中央入口由圖鑑預告改為散步工具，更新按鈕的朗讀名稱及測試識別碼。檢查連點入口、關閉後重開、左側寵物切換與右側設定。<a href="PetWalk/Views/MainWalkView.swift">MainWalkView（第 250 行）</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">人物與場景</th>
+                  <td>在現有角色節點更換三張貼圖。檢查同一場景內的動作連續性、應用程式回前景、跨節慶換景及重新建立場景後的穿著一致性。<a href="PetWalk/Scene/WalkScene.swift">WalkScene</a> · <a href="PetWalk/Scene/CharacterRigNode.swift">CharacterRigNode</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">本機資料與步數</th>
+                  <td>首版資料寫入限於 <code>UserDefaults</code> 的服裝 ID。將舊版資料庫、既有 <code>AppState</code>／<code>PetRecord</code>、HealthKit 同步與動作感應列為回歸項目，檢查套用或取消前後的今日步數、寵物累積步數與成長階段。<a href="PetWalk/Services/StepSyncCoordinator.swift">步數同步</a> · <a href="PetWalk/Services/MotionStateService.swift">移動感應</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">打包與測試</th>
+                  <td>將新增的 Swift 檔與測試加入 Xcode 對應 target。既有素材稽核加入綠色三件套及完整性檢查。更新 M5 與 E2E 對中央按鈕「未開放」的斷言，沿用七件骨架的錨點、圖層和走路節奏測試。<a href="PetWalk.xcodeproj/project.pbxproj">Xcode Sources（第 397 行）</a> · <a href="PetWalkTests/M5ViewsAndAppTests.swift">M5 入口測試（第 373 行）</a> · <a href="PetWalkTests/E2E/E2ETier2BoundaryTests.swift">E2E 連點測試（第 1482 行）</a> · <a href="PetWalkTests/E2E/E2ETier4ScenarioTests.swift">E2E 情境（第 449 行）</a> · <a href="PetWalkTests/E2E/E2EPrivacyAndAssetAuditTests.swift">資產稽核（第 236 行）</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="roadmap-note" aria-labelledby="wardrobe-acceptance">
+            <h3 id="wardrobe-acceptance">測試與上線驗收</h3>
+            <ul>
+              <li><strong>自動化。</strong>測試缺少偏好、未知 ID、已有有效 ID、單張資產缺失與快速重複套用。比較套用前後的三個服裝節點及四個共用節點。有效套用應換齊三張，失敗應保留三張及原偏好，同款重送應保留既有動畫。</li>
+              <li><strong>裝置驗收。</strong>由舊版更新與全新安裝各走一次流程。首次看到粉紅，試穿綠色後關閉仍是粉紅，確認穿上綠色後重開 App 仍是綠色，再切回粉紅。用森林與雪地各走完站立、起步、走路、停步與返回衣櫥，檢查接縫、腳底、陰影、前景速度及寵物跟隨。實機另驗收衣櫥開啟期間走動、切到背景再回前景，返回散步時應反映最新移動狀態。</li>
+              <li><strong>可及性與上線門檻。</strong>在淺色、深色及大字級下核對名稱、試穿與已穿著標示，使用 VoiceOver 完成選款、套用與返回，並確認錯誤提示可被朗讀。兩款素材完整、跨次啟動可還原、套用失敗無部分更新且散步回歸測試通過後，開放中央入口。</li>
+            </ul>
+          </section>
+          <section class="roadmap-note" aria-labelledby="wardrobe-extension">
+            <h3 id="wardrobe-extension">後續擴充與相依性</h3>
+            <ul>
+              <li><strong>動物圖鑑。</strong>有可用內容時才顯示分頁切換列。驗收從衣櫥試穿後切去圖鑑、再切回時仍保留未套用的試穿。關閉散步工具後清除本次草稿。孵化流程另行規劃。</li>
+              <li><strong>整身影格。</strong>維持兩款既有服裝 ID、偏好鍵與衣櫥流程。替換角色渲染實作並以 ID 載入待機、起步、走路循環、停步及固定站姿預覽。先驗證每套影格完整，再接到同一套用流程。接著重校 <code>WalkScene</code> 的腳底對位、比例、陰影和近景節奏，並以起停銜接、動作狀態重送、載入時間和貼圖記憶體驗收。現有七件節點專屬測試屆時改測影格行為。<a href="#roadmap-hero-animation">主角動畫製作規劃</a></li>
+              <li><strong>解鎖與點數購買。</strong>待點數機制上線後，目錄可補上取得條件。持有資格與扣點需在同一次持久化交易完成，以防重複扣點或扣點後漏發。持有資料、升級遷移與失敗補償另行設計。購買完成後沿用「穿上」流程，兩款常駐服裝持續可用。</li>
+              <li><strong>自由混搭與寵物換裝。</strong>列為獨立功能。混搭需先確定部位與相容規則，整身影格方案需先驗證組合數對資產體積的影響。寵物換裝涉及不同品種和成長階段的對位、圖層與資產清單。</li>
+            </ul>
+          </section>
+        </details>
+
         <details class="info-box" name="roadmap" open>
           <summary>v1 Patch</summary>
           <ul>
-            <li>移除時段調光，每套插畫自行決定光線。既有 12 月場景固定使用晴空與彩燈灌木。</li>
+            <li>移除時段調光，每套插畫自行決定光線。12 月採用雪地聖誕村與三組雪地近景。</li>
             <li>微調預設森林配色，提高草地與樹叢的飽和度，讓天空的藍色更柔和。</li>
-            <li>調整遊戲內主角的外觀，使其更接近 PRD 裡的主角設計初稿。</li>
             <li>改善夜間畫面的文字與背景對比。現在夜間畫面整體偏暗，文字不易辨識。</li>
             <li>在設定頁加入 App 介面主題選項，可選 Light（淺色）、Dark（深色）或 System（跟隨系統）。</li>
             <li>修正走路即時感應在切換分頁後可能中斷的問題。目前進入遊戲後，角色會即時反應走路動作，但開啟其他分頁再回來後，有時要重開遊戲才會恢復。返回散步畫面後應可立即恢復感應。</li>
+            <li>將兔子與主角的跟隨距離縮短約 8%。</li>
+            <li>上方 HUD 只顯示今日步數，移除寵物累積步數的顯示。</li>
           </ul>
+          <section class="roadmap-note" aria-labelledby="roadmap-hero-animation">
+            <h3 id="roadmap-hero-animation">重大變更：主角美術與動畫製作方式</h3>
+            <p>規劃以「3D 角色動畫 → 離線渲染成 2D 整身影格 → 美術逐格修飾」取代目前的七件貼圖關節動畫。以 PRD 確認的主角初稿為準，保留朝右的固定視角、長髮、洋裝及無描邊的柔光霧面公仔質感。目標是讓人物外觀更接近初稿，並讓每一步有清楚的落腳、承重和推蹬。</p>
+            <ul>
+              <li><strong>3D 原始素材與步態</strong>。建立完整人物模型與可重用的骨架，保留洋裝、鞋子和配件的獨立部件。先製作待機、起步、走路循環和停步四段動作。走路時安排腳跟觸地、膝蓋承重、重心換腳及腳尖推蹬，頭髮和裙擺隨身體動作稍後擺動。停步時讓角色完成最後一步、重心落穩，再讓髮尾與裙擺收勢。</li>
+              <li><strong>渲染與逐格修飾</strong>。使用固定鏡頭和柔光輸出透明影格，統一畫布、比例、對位基準和地面高度。美術逐格修整臉型、髮絲輪廓、洋裝褶線與前後肢交疊。地面陰影由場景繪製，以便在不同背景維持一致的落腳位置。</li>
+              <li><strong>SpriteKit 播放與場景整合</strong>。改用單一精靈播放整身影格，沿用既有的停步與移動訊號，銜接起步、走路循環和收步。相同狀態重送時延續播放。以新影格的地面基準重校人物比例、站位與陰影，並校準步態和近景捲動的視覺節奏。步數、寵物成長和存檔沿用既有流程。</li>
+              <li><strong>測試與驗收</strong>。將現有的拆件與關節測試改為影格資源載入、起停銜接及快速切換狀態測試。先以一個完整走路循環加起停片段，在 iPhone 的森林與雪地場景對照初稿與現行畫面，檢查落腳滑動、停步跳姿勢、輪廓辨識、載入時間和貼圖記憶體，再確定正式輸出規格。</li>
+              <li><strong>整身影格換裝</strong>。保留 3D 原檔與動畫，日後可讓新套裝沿用同一套骨架和動作。若採用整身影格，衣櫥按既有服裝 ID 切換各套完整影格。</li>
+            </ul>
+          </section>
         </details>
       </div>
     </section>

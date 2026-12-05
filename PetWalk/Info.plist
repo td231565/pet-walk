@@ -25,7 +25,7 @@
 	<key>NSHealthShareUsageDescription</key>
 	<string>讀取每日步行步數，用來陪伴並培養您的電子寵物成長。</string>
 	<key>NSMotionUsageDescription</key>
-	<string>偵測走路與跑步狀態，讓角色與寵物同步呈現對應動畫。</string>
+	<string>偵測是否正在移動，讓角色與寵物同步呈現散步動畫。</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIRequiredDeviceCapabilities</key>

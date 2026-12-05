@@ -1,631 +1,1958 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pet Walk 美術圖集</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #26372b;
-      --soft: #516457;
-      --accent: #315943;
-      --paper: #f6f4e9;
-      --line: #aeb9a9;
-      --mat: #e7ecdf;
-      --serif: ui-serif, "Songti TC", Georgia, serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 1.5rem; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
-    }
-    header, main, footer { width: min(72rem, 100% - 3rem); margin-inline: auto; }
-    header { padding: clamp(2.5rem, 8vw, 5rem) 0 1.75rem; }
-    h1, h2 { font-family: var(--serif); line-height: 1.18; }
-    h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); margin: 0 0 .75rem; letter-spacing: -.045em; }
-    h2 { font-size: clamp(1.8rem, 4.8vw, 3.3rem); margin: 0 0 .65rem; letter-spacing: -.035em; }
-    h3 { font-size: 1.03rem; margin: 0 0 .8rem; }
-    p { margin: 0; }
-    header p, .intro p, figcaption p, footer { color: var(--soft); }
-    .intro p, header p { max-width: 43rem; }
-    nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.4rem; }
-    a { color: var(--accent); text-underline-offset: .25em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    [role="tab"] {
-      padding: .5rem .85rem;
-      border: 1px solid var(--line);
-      border-radius: .45rem;
-      text-decoration: none;
-    }
-    [role="tab"]:hover { background: var(--mat); }
-    [role="tab"][aria-selected="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--paper);
-    }
-    .volume { border-top: 1px solid var(--line); padding: 2.4rem 0 3.5rem; }
-    .intro { margin-bottom: 1.7rem; }
-    .group { margin: 2rem 0 0; }
-    .grid { display: grid; gap: 1.15rem; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); align-items: start; }
-    .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .references { grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr); }
-    figure { margin: 0; min-width: 0; }
-    .image {
-      display: grid;
-      place-items: center;
-      padding: .75rem;
-      min-height: 8rem;
-      background: var(--mat);
-      border: 1px solid #c6d1c2;
-      text-decoration: none;
-    }
-    .image:hover { border-color: var(--accent); }
-    img { display: block; max-width: 100%; height: auto; max-height: 9rem; object-fit: contain; }
-    .wide img { width: 100%; max-height: unset; }
-    .portrait .image { padding: 0; }
-    .portrait img, .study img { max-height: 35rem; }
-    .references .portrait img { max-height: 28rem; }
-    figcaption { padding-block: .65rem .2rem; font-size: .88rem; }
-    figcaption p { margin-block-start: .23rem; }
-    .caption { display: flex; gap: .3rem .7rem; flex-wrap: wrap; align-items: baseline; }
-    .state {
-      color: #375744;
-      background: #dde8d9;
-      padding: .02rem .38rem;
-      font-size: .73rem;
-    }
-    footer { border-top: 1px solid var(--line); padding: 1.2rem 0 3rem; font-size: .87rem; }
-    summary { cursor: pointer; width: fit-content; color: var(--accent); font-weight: 600; }
-    footer p { max-width: 48rem; margin-top: .5rem; }
-    @media (max-width: 38rem) {
-      header, main, footer { width: calc(100% - 2rem); }
-      .references { grid-template-columns: 1fr; }
-      .grid { gap: .85rem; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Pet Walk 美術圖集</h1>
-    <p>按版本查閱素材與採用狀態。點擊任一圖像可另開原圖。</p>
-    <nav id="version-tabs" aria-label="圖集版本">
-      <a id="tab-v2" href="#v2">第二版 · 森林插畫</a>
-      <a id="tab-v1" href="#v1">第一版 · 原始素材</a>
-    </nav>
-  </header>
-  <main>
-    <section class="volume" id="v2" aria-labelledby="title-v2">
-      <div class="intro">
-        <h2 id="title-v2">第二版 · 森林插畫</h2>
-        <p>預設背景改用完整插畫，走跑由共用近景帶出移動感。節慶按月份選擇，場景光線由各張插畫決定。</p>
-      </div>
-      <div class="grid references">
-        <figure class="asset portrait">
-          <a class="image" href="v2-illustrated-forest/default-forest.png" target="_blank" rel="noopener" aria-label="另開原圖：預設森林">
-            <img src="v2-illustrated-forest/default-forest.png" width="852" height="1846" alt="預設森林" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>預設森林</strong><span class="state">已套用</span></div>
-            <p>固定的直式插畫。步道高度是角色與寵物共用的落腳基準。</p>
-          </figcaption>
-        </figure>
-        <figure class="asset wide">
-          <a class="image" href="v2-illustrated-forest/shared-foreground.png" target="_blank" rel="noopener" aria-label="另開原圖：共用透明近景">
-            <img src="v2-illustrated-forest/shared-foreground.png" width="2172" height="724" alt="共用透明近景" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>共用透明近景</strong><span class="state">已套用</span></div>
-            <p>原稿收錄五組。下次實作預計保留左起四組：細草、雛菊草叢、碎石與闊葉。</p>
-          </figcaption>
-        </figure>
-      </div>
-      <section class="group">
-        <h3>聖誕背景候選</h3>
-        <div class="grid showcase">
-          <figure class="asset portrait">
-            <a class="image" href="v2-illustrated-forest/christmas-woodland.png" target="_blank" rel="noopener" aria-label="另開原圖：雪地聖誕村">
-              <img src="v2-illustrated-forest/christmas-woodland.png" width="852" height="1846" alt="雪地聖誕村的金色燈樹與暖窗木屋" loading="lazy" decoding="async">
-            </a>
-            <figcaption>
-              <div class="caption"><strong>雪地聖誕村</strong><span class="state">候選稿</span></div>
-              <p>用金色燈樹、暖窗木屋、花圈與積雪呈現節慶。沿用橫向步道，光線固定在插畫中。</p>
-            </figcaption>
-          </figure>
-          <figure class="asset portrait">
-            <a class="image" href="v2-illustrated-forest/christmas-forest-day.png" target="_blank" rel="noopener" aria-label="另開原圖：晴天聖誕">
-              <img src="v2-illustrated-forest/christmas-forest-day.png" width="852" height="1846" alt="晴天聖誕" loading="lazy" decoding="async">
-            </a>
-            <figcaption>
-              <div class="caption"><strong>晴天聖誕</strong><span class="state">先前候選稿</span></div>
-              <p>沿用森林構圖，加入紅金吊飾、暖色燈串與紅緞帶。</p>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>雪地近景候選</h3>
-        <figure class="asset wide">
-          <a class="image" href="v2-illustrated-forest/christmas-snow-foreground.png" target="_blank" rel="noopener" aria-label="另開原圖：雪地聖誕近景">
-            <img src="v2-illustrated-forest/christmas-snow-foreground.png" width="2172" height="724" alt="透明背景上排列覆雪碎石、枯草與薄雪松枝" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>雪地聖誕近景</strong><span class="state">候選稿</span></div>
-            <p>左至右為覆雪碎石、雪中枯草、薄雪松枝，搭配雪地聖誕村背景。</p>
-          </figcaption>
-        </figure>
-      </section>
-      <section class="group">
-        <h3>畫面與調光紀錄</h3>
-        <div class="grid references">
-        <figure class="asset portrait">
-          <a class="image" href="v2-illustrated-forest/forest-in-game.png" target="_blank" rel="noopener" aria-label="另開原圖：預設森林實機比例">
-            <img src="v2-illustrated-forest/forest-in-game.png" width="416" height="900" alt="預設森林實機比例" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>預設森林實機比例</strong><span class="state">模擬器</span></div>
-            <p>用於核對步道、主角落腳點與近景密度。</p>
-          </figcaption>
-        </figure>
-        <figure class="asset study">
-          <a class="image" href="v2-illustrated-forest/lighting-study.png" target="_blank" rel="noopener" aria-label="另開原圖：四時段調光比較">
-            <img src="v2-illustrated-forest/lighting-study.png" width="1120" height="632" alt="四時段調光比較" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>四時段調光比較</strong><span class="state">歷史測試</span></div>
-            <p>由左至右為清晨、白天、黃昏與夜晚。定稿決定將光線固定在各張插畫。</p>
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-    </section>
-    <section class="volume" id="v1" aria-labelledby="title-v1">
-      <div class="intro">
-        <h2 id="title-v1">第一版 · 原始素材</h2>
-        <p>原始 34 組遊戲圖像，包含三層森林場景、節慶裝飾、主角與米克斯兔拆件，另收錄 App 圖示及兩張概念稿。</p>
-      </div>
-      <section class="group">
-        <h3>原始場景</h3>
-        <div class="grid">
-        <figure class="asset wide">
-          <a class="image" href="v1-original/bg_far.png" target="_blank" rel="noopener" aria-label="另開原圖：遠景山林">
-            <img src="v1-original/bg_far.png" width="1024" height="512" alt="遠景山林" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>遠景山林</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset wide">
-          <a class="image" href="v1-original/bg_mid.png" target="_blank" rel="noopener" aria-label="另開原圖：中景草地">
-            <img src="v1-original/bg_mid.png" width="1024" height="512" alt="中景草地" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>中景草地</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset wide">
-          <a class="image" href="v1-original/bg_fore.png" target="_blank" rel="noopener" aria-label="另開原圖：前景步道">
-            <img src="v1-original/bg_fore.png" width="1024" height="320" alt="前景步道" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>前景步道</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>原始聖誕裝飾</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/holiday_christmas_particle.png" target="_blank" rel="noopener" aria-label="另開原圖：雪花粒子">
-            <img src="v1-original/holiday_christmas_particle.png" width="32" height="32" alt="雪花粒子" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>雪花粒子</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/holiday_christmas_prop_1.png" target="_blank" rel="noopener" aria-label="另開原圖：彩燈灌木">
-            <img src="v1-original/holiday_christmas_prop_1.png" width="180" height="140" alt="彩燈灌木" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>彩燈灌木</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/holiday_christmas_prop_2.png" target="_blank" rel="noopener" aria-label="另開原圖：小雪堆">
-            <img src="v1-original/holiday_christmas_prop_2.png" width="160" height="90" alt="小雪堆" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>小雪堆</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>主角拆件</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/hero_hair_back.png" target="_blank" rel="noopener" aria-label="另開原圖：後髮">
-            <img src="v1-original/hero_hair_back.png" width="220" height="300" alt="後髮" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>後髮</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/hero_leg_back.png" target="_blank" rel="noopener" aria-label="另開原圖：後腿">
-            <img src="v1-original/hero_leg_back.png" width="90" height="140" alt="後腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>後腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/hero_arm_back.png" target="_blank" rel="noopener" aria-label="另開原圖：後手">
-            <img src="v1-original/hero_arm_back.png" width="70" height="150" alt="後手" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>後手</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/hero_torso_dress.png" target="_blank" rel="noopener" aria-label="另開原圖：身體與洋裝">
-            <img src="v1-original/hero_torso_dress.png" width="190" height="230" alt="身體與洋裝" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>身體與洋裝</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/hero_leg_front.png" target="_blank" rel="noopener" aria-label="另開原圖：前腿">
-            <img src="v1-original/hero_leg_front.png" width="90" height="140" alt="前腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>前腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/hero_head_face.png" target="_blank" rel="noopener" aria-label="另開原圖：頭部與臉">
-            <img src="v1-original/hero_head_face.png" width="180" height="190" alt="頭部與臉" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>頭部與臉</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/hero_arm_front.png" target="_blank" rel="noopener" aria-label="另開原圖：前手">
-            <img src="v1-original/hero_arm_front.png" width="76" height="160" alt="前手" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>前手</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>米克斯兔 · 蛋</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_egg.png" target="_blank" rel="noopener" aria-label="另開原圖：寵物蛋">
-            <img src="v1-original/pet_rabbit_mix_egg.png" width="112" height="136" alt="寵物蛋" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>寵物蛋</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>米克斯兔 · 幼年期</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_juvenile_body.png" target="_blank" rel="noopener" aria-label="另開原圖：身體">
-            <img src="v1-original/pet_rabbit_mix_juvenile_body.png" width="100" height="110" alt="身體" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>身體</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_juvenile_head.png" target="_blank" rel="noopener" aria-label="另開原圖：頭部">
-            <img src="v1-original/pet_rabbit_mix_juvenile_head.png" width="96" height="110" alt="頭部" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>頭部</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_juvenile_leg_back.png" target="_blank" rel="noopener" aria-label="另開原圖：後腿">
-            <img src="v1-original/pet_rabbit_mix_juvenile_leg_back.png" width="48" height="56" alt="後腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>後腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_juvenile_leg_front.png" target="_blank" rel="noopener" aria-label="另開原圖：前腿">
-            <img src="v1-original/pet_rabbit_mix_juvenile_leg_front.png" width="48" height="56" alt="前腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>前腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_juvenile_tail.png" target="_blank" rel="noopener" aria-label="另開原圖：尾巴">
-            <img src="v1-original/pet_rabbit_mix_juvenile_tail.png" width="36" height="36" alt="尾巴" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>尾巴</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>米克斯兔 · 青年期</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_youth_body.png" target="_blank" rel="noopener" aria-label="另開原圖：身體">
-            <img src="v1-original/pet_rabbit_mix_youth_body.png" width="116" height="126" alt="身體" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>身體</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_youth_head.png" target="_blank" rel="noopener" aria-label="另開原圖：頭部">
-            <img src="v1-original/pet_rabbit_mix_youth_head.png" width="108" height="130" alt="頭部" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>頭部</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_youth_leg_back.png" target="_blank" rel="noopener" aria-label="另開原圖：後腿">
-            <img src="v1-original/pet_rabbit_mix_youth_leg_back.png" width="54" height="64" alt="後腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>後腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_youth_leg_front.png" target="_blank" rel="noopener" aria-label="另開原圖：前腿">
-            <img src="v1-original/pet_rabbit_mix_youth_leg_front.png" width="54" height="64" alt="前腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>前腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_youth_tail.png" target="_blank" rel="noopener" aria-label="另開原圖：尾巴">
-            <img src="v1-original/pet_rabbit_mix_youth_tail.png" width="42" height="42" alt="尾巴" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>尾巴</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>米克斯兔 · 壯年期</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_prime_body.png" target="_blank" rel="noopener" aria-label="另開原圖：身體">
-            <img src="v1-original/pet_rabbit_mix_prime_body.png" width="134" height="144" alt="身體" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>身體</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_prime_head.png" target="_blank" rel="noopener" aria-label="另開原圖：頭部">
-            <img src="v1-original/pet_rabbit_mix_prime_head.png" width="120" height="148" alt="頭部" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>頭部</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_prime_leg_back.png" target="_blank" rel="noopener" aria-label="另開原圖：後腿">
-            <img src="v1-original/pet_rabbit_mix_prime_leg_back.png" width="62" height="72" alt="後腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>後腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_prime_leg_front.png" target="_blank" rel="noopener" aria-label="另開原圖：前腿">
-            <img src="v1-original/pet_rabbit_mix_prime_leg_front.png" width="62" height="72" alt="前腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>前腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_prime_tail.png" target="_blank" rel="noopener" aria-label="另開原圖：尾巴">
-            <img src="v1-original/pet_rabbit_mix_prime_tail.png" width="48" height="48" alt="尾巴" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>尾巴</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>米克斯兔 · 完全期</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_final_body.png" target="_blank" rel="noopener" aria-label="另開原圖：身體">
-            <img src="v1-original/pet_rabbit_mix_final_body.png" width="150" height="160" alt="身體" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>身體</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_final_head.png" target="_blank" rel="noopener" aria-label="另開原圖：頭部">
-            <img src="v1-original/pet_rabbit_mix_final_head.png" width="132" height="168" alt="頭部" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>頭部</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_final_leg_back.png" target="_blank" rel="noopener" aria-label="另開原圖：後腿">
-            <img src="v1-original/pet_rabbit_mix_final_leg_back.png" width="68" height="80" alt="後腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>後腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_final_leg_front.png" target="_blank" rel="noopener" aria-label="另開原圖：前腿">
-            <img src="v1-original/pet_rabbit_mix_final_leg_front.png" width="68" height="80" alt="前腿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>前腿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset tile">
-          <a class="image" href="v1-original/pet_rabbit_mix_final_tail.png" target="_blank" rel="noopener" aria-label="另開原圖：尾巴">
-            <img src="v1-original/pet_rabbit_mix_final_tail.png" width="54" height="54" alt="尾巴" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>尾巴</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="group">
-        <h3>App 圖示與概念稿</h3>
-        <div class="grid">
-        <figure class="asset tile">
-          <a class="image" href="v1-original/app-icon.png" target="_blank" rel="noopener" aria-label="另開原圖：App 圖示">
-            <img src="v1-original/app-icon.png" width="1024" height="1024" alt="App 圖示" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>App 圖示</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset portrait">
-          <a class="image" href="v1-original/first-screen-mockup.png" target="_blank" rel="noopener" aria-label="另開原圖：首屏概念稿">
-            <img src="v1-original/first-screen-mockup.png" width="768" height="1376" alt="首屏概念稿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>首屏概念稿</strong></div>
-            
-          </figcaption>
-        </figure>
-        <figure class="asset portrait">
-          <a class="image" href="v1-original/protagonist-draft.png" target="_blank" rel="noopener" aria-label="另開原圖：主角設計初稿">
-            <img src="v1-original/protagonist-draft.png" width="896" height="1200" alt="主角設計初稿" loading="lazy" decoding="async">
-          </a>
-          <figcaption>
-            <div class="caption"><strong>主角設計初稿</strong></div>
-            
-          </figcaption>
-        </figure>
-        </div>
-      </section>
-    </section>
-  </main>
-  <footer>
-    <details>
-      <summary>新增版本方式</summary>
-      <p>在圖集目錄新增版本資料夾，例如 <code>v3-new-direction/</code>，存入該版的素材副本。在此頁最前面加入新版本頁籤，並新增對應的內容區段。頁籤的 <code>href</code> 要指向區段的 <code>id</code>，圖片連結使用相對路徑。</p>
-    </details>
-  </footer>
-  <script>
-    const tabList = document.getElementById('version-tabs');
-    const tabs = Array.from(tabList.querySelectorAll('a'));
-    const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
-
-    function selectVersion(selectedIndex) {
-      tabs.forEach((tab, index) => {
-        const selected = index === selectedIndex;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[index].hidden = !selected;
-      });
-    }
-
-    function selectFromURL() {
-      selectVersion(Math.max(0, tabs.findIndex(tab => tab.hash === location.hash)));
-    }
-
-    function switchVersion(index) {
-      selectVersion(index);
-      history.replaceState(null, '', tabs[index].hash);
-    }
-
-    tabList.setAttribute('role', 'tablist');
-    tabs.forEach((tab, index) => {
-      const panel = panels[index];
-      tab.setAttribute('role', 'tab');
-      tab.setAttribute('aria-controls', panel.id);
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', tab.id);
-      panel.tabIndex = 0;
-
-      tab.addEventListener('click', event => {
-        event.preventDefault();
-        switchVersion(index);
-      });
-      tab.addEventListener('keydown', event => {
-        let target;
-        switch (event.key) {
-          case 'ArrowLeft': target = (index + tabs.length - 1) % tabs.length; break;
-          case 'ArrowRight': target = (index + 1) % tabs.length; break;
-          case 'Home': target = 0; break;
-          case 'End': target = tabs.length - 1; break;
-          default: return;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pet Walk 美術圖集</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #26372b;
+        --soft: #516457;
+        --accent: #315943;
+        --paper: #f6f4e9;
+        --line: #aeb9a9;
+        --mat: #e7ecdf;
+        --serif: ui-serif, "Songti TC", Georgia, serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 1.5rem;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1rem/1.65 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang TC",
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        width: min(72rem, 100% - 3rem);
+        margin-inline: auto;
+      }
+      header {
+        padding: clamp(2.5rem, 8vw, 5rem) 0 1.75rem;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.18;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 4.8rem);
+        margin: 0 0 0.75rem;
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 4.8vw, 3.3rem);
+        margin: 0 0 0.65rem;
+        letter-spacing: -0.035em;
+      }
+      h3 {
+        font-size: 1.03rem;
+        margin: 0 0 0.8rem;
+      }
+      p {
+        margin: 0;
+      }
+      header p,
+      .intro p,
+      figcaption p,
+      footer {
+        color: var(--soft);
+      }
+      .intro p,
+      header p {
+        max-width: 43rem;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 1.4rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.25em;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      [role="tab"] {
+        padding: 0.5rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        text-decoration: none;
+      }
+      [role="tab"]:hover {
+        background: var(--mat);
+      }
+      [role="tab"][aria-selected="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--paper);
+      }
+      .volume {
+        border-top: 1px solid var(--line);
+        padding: 2.4rem 0 3.5rem;
+      }
+      .intro {
+        margin-bottom: 1.7rem;
+      }
+      .group {
+        margin: 2rem 0 0;
+      }
+      .grid {
+        display: grid;
+        gap: 1.15rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+        align-items: start;
+      }
+      .showcase {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .references {
+        grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr);
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      .image {
+        display: grid;
+        place-items: center;
+        padding: 0.75rem;
+        min-height: 8rem;
+        background: var(--mat);
+        border: 1px solid #c6d1c2;
+        text-decoration: none;
+      }
+      .image:hover {
+        border-color: var(--accent);
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        max-height: 9rem;
+        object-fit: contain;
+      }
+      .wide img {
+        width: 100%;
+        max-height: unset;
+      }
+      .motion-preview video {
+        display: block;
+        width: min(100%, 620px);
+        height: auto;
+        background: var(--mat);
+      }
+      .portrait .image {
+        padding: 0;
+      }
+      .portrait img,
+      .study img {
+        max-height: 35rem;
+      }
+      .references .portrait img {
+        max-height: 28rem;
+      }
+      .lighting-comparison {
+        max-width: 44rem;
+        margin-inline: auto;
+      }
+      .lighting-comparison .image {
+        display: block;
+        padding: 0;
+        min-height: 0;
+      }
+      .lighting-frame {
+        position: relative;
+      }
+      .lighting-frame img {
+        width: 100%;
+        max-height: none;
+      }
+      .lighting-frame .lighting-window,
+      .lighting-frame .lighting-bulbs {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        filter: brightness(0.69) saturate(0.77);
+      }
+      .lighting-window {
+        mask-image: radial-gradient(
+          ellipse 7.8% 3.85% at 68.6% 52.9%,
+          #000 44%,
+          transparent 100%
+        );
+      }
+      .lighting-bulbs {
+        mask-image:
+          radial-gradient(
+            ellipse 7% 2.15% at 41.5% 60.3%,
+            #000 24%,
+            transparent 100%
+          ),
+          radial-gradient(
+            ellipse 5.4% 2.35% at 46.6% 61.1%,
+            #000 22%,
+            transparent 100%
+          ),
+          radial-gradient(
+            ellipse 4.5% 1.9% at 84.5% 65.2%,
+            #000 21%,
+            transparent 100%
+          );
+      }
+      figcaption {
+        padding-block: 0.65rem 0.2rem;
+        font-size: 0.88rem;
+      }
+      figcaption p {
+        margin-block-start: 0.23rem;
+      }
+      .caption {
+        display: flex;
+        gap: 0.3rem 0.7rem;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+      .state {
+        color: #375744;
+        background: #dde8d9;
+        padding: 0.02rem 0.38rem;
+        font-size: 0.73rem;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 1.2rem 0 3rem;
+        font-size: 0.87rem;
+      }
+      summary {
+        cursor: pointer;
+        width: fit-content;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      footer p {
+        max-width: 48rem;
+        margin-top: 0.5rem;
+      }
+      @media (max-width: 38rem) {
+        header,
+        main,
+        footer {
+          width: calc(100% - 2rem);
         }
-        event.preventDefault();
-        switchVersion(target);
-        tabs[target].focus();
+        .references {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          gap: 0.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Pet Walk 美術圖集</h1>
+      <p>按版本查閱素材與採用狀態。</p>
+      <nav id="version-tabs" aria-label="圖集版本">
+        <a id="tab-v3" href="#v3">第三版 · 人物辨識度</a>
+        <a id="tab-v2" href="#v2">第二版 · 森林插畫</a>
+        <a id="tab-v1" href="#v1">第一版 · 原始素材</a>
+      </nav>
+    </header>
+    <main>
+      <section class="volume" id="v3" aria-labelledby="title-v3">
+        <div class="intro">
+          <h2 id="title-v3">第三版 · 人物辨識度</h2>
+          <p>以雪地聖誕場景比較主角的材質與背景光線。</p>
+        </div>
+        <section class="group" aria-labelledby="title-hero-material">
+          <h3 id="title-hero-material">主角髮束與洋裝材質</h3>
+          <div class="grid showcase lighting-comparison">
+            <figure>
+              <a
+                class="image lighting-frame"
+                href="v3-character-contrast/christmas-iphone-original.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開 iPhone 實機截圖"
+              >
+                <img
+                  src="v3-character-contrast/christmas-iphone-original.png"
+                  width="1206"
+                  height="2622"
+                  alt="實機畫面中的棕髮主角、鼠尾草綠洋裝與兔子"
+                />
+              </a>
+              <figcaption><strong>實機原圖</strong></figcaption>
+            </figure>
+            <figure>
+              <a
+                class="image lighting-frame"
+                href="v3-character-contrast/christmas-hero-material-study.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開主角材質模擬圖"
+              >
+                <img
+                  src="v3-character-contrast/christmas-hero-material-study.png"
+                  width="851"
+                  height="1848"
+                  alt="主角材質模擬，棕髮多了分束和細髮，綠洋裝有亞麻紋、垂墜和縫線"
+                />
+              </a>
+              <figcaption>
+                <div class="caption">
+                  <strong>主角材質精修</strong
+                  ><span class="state">定案參考</span>
+                </div>
+                <p>
+                  髮束加深內層陰影，洋裝加入細亞麻紋、裙褶及袖口與裙襬縫線。生成稿的場景細節與實機略有差異。
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+          <figure class="wide lighting-comparison group">
+            <a
+              class="image"
+              href="v3-character-contrast/hero-rig-material-preview.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="另開新版角色拆件走路預覽"
+            >
+              <img
+                src="v3-character-contrast/hero-rig-material-preview.png"
+                width="900"
+                height="435"
+                alt="從左到右為綠色洋裝站姿、粉紅洋裝站姿與粉紅洋裝的兩個跨步姿勢"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <div class="caption">
+                <strong>主角拆件預覽</strong
+                ><span class="state">已套用至 App</span>
+              </div>
+              <p>洋裝定色為柔霧玫瑰粉（<code>#CF879B</code>）。從左到右為原綠色站姿、粉紅站姿及兩個跨步姿勢。</p>
+              <p>
+                App 素材（柔霧玫瑰粉）　
+                <a href="v3-character-contrast/hero-sprites/hero_head_face.png"
+                  >頭部</a
+                >
+                ·
+                <a href="v3-character-contrast/hero-sprites/hero_hair_back.png"
+                  >後髮</a
+                >
+                ·
+                <a
+                  href="v3-character-contrast/hero-sprites/hero_torso_dress.png"
+                  >洋裝</a
+                >
+                ·
+                <a href="v3-character-contrast/hero-sprites/hero_arm_front.png"
+                  >前手</a
+                >
+                ·
+                <a href="v3-character-contrast/hero-sprites/hero_arm_back.png"
+                  >後手</a
+                >
+                ·
+                <a href="v3-character-contrast/hero-sprites/hero_leg_front.png"
+                  >前腿</a
+                >
+                ·
+                <a href="v3-character-contrast/hero-sprites/hero_leg_back.png"
+                  >後腿</a
+                >
+              </p>
+              <p>
+                鼠尾草綠原始服裝拆件　
+                <a href="v3-character-contrast/hero-sprites/sage-green/hero_torso_dress.png">洋裝</a>
+                ·
+                <a href="v3-character-contrast/hero-sprites/sage-green/hero_arm_front.png">前手</a>
+                ·
+                <a href="v3-character-contrast/hero-sprites/sage-green/hero_arm_back.png">後手</a>
+              </p>
+            </figcaption>
+          </figure>
+        </section>
+      </section>
+      <section class="volume" id="v2" aria-labelledby="title-v2">
+        <div class="intro">
+          <h2 id="title-v2">第二版 · 森林插畫</h2>
+          <p>
+            預設森林和雪地聖誕使用固定插畫，走路時由各自的近景帶出移動感。節慶按月份選擇，光線由各張插畫決定。
+          </p>
+        </div>
+        <div class="grid references">
+          <figure class="asset portrait">
+            <a
+              class="image"
+              href="v2-illustrated-forest/default-forest.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="另開原圖：預設森林"
+            >
+              <img
+                src="v2-illustrated-forest/default-forest.png"
+                width="852"
+                height="1846"
+                alt="預設森林"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <div class="caption">
+                <strong>預設森林</strong><span class="state">已套用</span>
+              </div>
+              <p>固定的直式插畫。步道高度是角色與寵物共用的落腳基準。</p>
+            </figcaption>
+          </figure>
+          <figure class="asset wide">
+            <a
+              class="image"
+              href="v2-illustrated-forest/shared-foreground.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="另開原圖：共用透明近景"
+            >
+              <img
+                src="v2-illustrated-forest/shared-foreground.png"
+                width="2172"
+                height="724"
+                alt="共用透明近景"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <div class="caption">
+                <strong>共用透明近景</strong><span class="state">已套用</span>
+              </div>
+              <p>
+                原稿收錄五組。預設森林循環使用左起四組：細草、雛菊草叢、碎石與闊葉。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+        <section class="group">
+          <h3>聖誕背景</h3>
+          <div class="grid showcase">
+            <figure class="asset portrait">
+              <a
+                class="image"
+                href="v2-illustrated-forest/christmas-woodland.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：雪地聖誕村"
+              >
+                <img
+                  src="v2-illustrated-forest/christmas-woodland.png"
+                  width="852"
+                  height="1846"
+                  alt="雪地聖誕村的金色燈樹與暖窗木屋"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption">
+                  <strong>雪地聖誕村</strong><span class="state">已套用</span>
+                </div>
+                <p>
+                  用金色燈樹、暖窗木屋、花圈與積雪呈現節慶。沿用橫向步道，光線固定在插畫中。
+                </p>
+              </figcaption>
+            </figure>
+            <figure class="asset portrait">
+              <a
+                class="image"
+                href="v2-illustrated-forest/christmas-forest-day.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：晴天聖誕"
+              >
+                <img
+                  src="v2-illustrated-forest/christmas-forest-day.png"
+                  width="852"
+                  height="1846"
+                  alt="晴天聖誕"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption">
+                  <strong>晴天聖誕</strong><span class="state">先前候選稿</span>
+                </div>
+                <p>沿用森林構圖，加入紅金吊飾、暖色燈串與紅緞帶。</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>雪地近景</h3>
+          <figure class="asset wide">
+            <a
+              class="image"
+              href="v2-illustrated-forest/christmas-snow-foreground.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="另開原圖：雪地聖誕近景"
+            >
+              <img
+                src="v2-illustrated-forest/christmas-snow-foreground.png"
+                width="2172"
+                height="724"
+                alt="透明背景上排列覆雪碎石、枯草與薄雪松枝"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <div class="caption">
+                <strong>雪地聖誕近景</strong><span class="state">已套用</span>
+              </div>
+              <p>左至右為覆雪碎石、雪中枯草、薄雪松枝，搭配雪地聖誕村背景。</p>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="group">
+          <h3>畫面與調光紀錄</h3>
+          <div class="grid references">
+            <figure class="asset portrait">
+              <a
+                class="image"
+                href="v2-illustrated-forest/forest-in-game.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：預設森林實機比例"
+              >
+                <img
+                  src="v2-illustrated-forest/forest-in-game.png"
+                  width="416"
+                  height="900"
+                  alt="預設森林實機比例"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption">
+                  <strong>預設森林實機比例</strong
+                  ><span class="state">模擬器</span>
+                </div>
+                <p>用於核對步道、主角落腳點與近景密度。</p>
+              </figcaption>
+            </figure>
+            <figure class="asset study">
+              <a
+                class="image"
+                href="v2-illustrated-forest/lighting-study.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：四時段調光比較"
+              >
+                <img
+                  src="v2-illustrated-forest/lighting-study.png"
+                  width="1120"
+                  height="632"
+                  alt="四時段調光比較"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption">
+                  <strong>四時段調光比較</strong
+                  ><span class="state">歷史測試</span>
+                </div>
+                <p>
+                  由左至右為清晨、白天、黃昏與夜晚。定稿決定將光線固定在各張插畫。
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group" id="v2-protagonist">
+          <h3>主角重繪與拆件 <span class="state">設計紀錄</span></h3>
+          <div class="grid showcase">
+            <figure class="asset portrait">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/style-study.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：主角全身風格稿"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/style-study.png"
+                  width="1084"
+                  height="1451"
+                  alt="主角全身風格稿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>主角全身風格稿</strong></div>
+                <p>栗棕長髮、淡綠洋裝和暖色柔光。</p>
+              </figcaption>
+            </figure>
+            <figure class="asset portrait">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/forest-preview.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：預設森林搭配預覽"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/forest-preview.png"
+                  width="852"
+                  height="1846"
+                  alt="預設森林搭配預覽"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>預設森林搭配預覽</strong></div>
+                <p>用於觀看主角與森林色彩的搭配。</p>
+              </figcaption>
+            </figure>
+          </div>
+          <section class="group" id="v2-protagonist-joints">
+            <h3>主角定案 <span class="state">已套用</span></h3>
+            <p>
+              左側為前一版，右側再收細小腿、修順膝線。走路時，拖在身後的腳在推蹬末段稍微抬起腳跟。
+            </p>
+            <div class="motion-preview">
+              <figure>
+                <video
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  width="620"
+                  height="510"
+                  poster="v2-illustrated-forest/protagonist/shoulder-hip-study/walk-refined-legs.png"
+                  aria-label="走路時小腿、膝線與後腳抬跟的前後比較"
+                >
+                  <source
+                    src="v2-illustrated-forest/protagonist/shoulder-hip-study/walk-refined-legs.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+                <figcaption><strong>走路</strong></figcaption>
+              </figure>
+            </div>
+            <p>
+              <a
+                href="v2-illustrated-forest/protagonist/shoulder-hip-study/refined-leg-detail.png"
+                >腿部近看</a
+              >
+              ·
+              <a
+                href="v2-illustrated-forest/protagonist/shoulder-hip-study/neck-proportion-detail.png"
+                >頭頸近看</a
+              >
+            </p>
+            <p>
+              定案素材　<a
+                href="v2-illustrated-forest/protagonist/hero_hair_back.png"
+                >後髮</a
+              >
+              ·
+              <a
+                href="v2-illustrated-forest/protagonist/shoulder-hip-study/hero_leg_back_refined.png"
+                >後腿</a
+              >
+              ·
+              <a
+                href="v2-illustrated-forest/protagonist/shoulder-hip-study/hero_leg_front_refined.png"
+                >前腿</a
+              >
+              ·
+              <a href="v2-illustrated-forest/protagonist/hero_arm_back.png"
+                >後手</a
+              >
+              ·
+              <a
+                href="v2-illustrated-forest/protagonist/shoulder-hip-study/hero_torso_dress_neck_proportion.png"
+                >洋裝與短頸</a
+              >
+              ·
+              <a
+                href="v2-illustrated-forest/protagonist/shoulder-hip-study/hero_head_face_neck.png"
+                >頭部</a
+              >
+              ·
+              <a
+                href="v2-illustrated-forest/protagonist/shoulder-hip-study/hero_arm_front_final.png"
+                >前手</a
+              >
+            </p>
+          </section>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/hero_hair_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後髮"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/hero_hair_back.png"
+                  width="220"
+                  height="300"
+                  alt="後髮"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後髮</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/hero_leg_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後腿"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/hero_leg_back.png"
+                  width="90"
+                  height="140"
+                  alt="後腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/hero_arm_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後手"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/hero_arm_back.png"
+                  width="70"
+                  height="150"
+                  alt="後手"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後手</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/hero_torso_dress.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：身體與洋裝"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/hero_torso_dress.png"
+                  width="190"
+                  height="230"
+                  alt="身體與洋裝"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>身體與洋裝</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/hero_leg_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前腿"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/hero_leg_front.png"
+                  width="90"
+                  height="140"
+                  alt="前腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/hero_head_face.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：頭部與臉"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/hero_head_face.png"
+                  width="180"
+                  height="190"
+                  alt="頭部與臉"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>頭部與臉</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/protagonist/hero_arm_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前手"
+              >
+                <img
+                  src="v2-illustrated-forest/protagonist/hero_arm_front.png"
+                  width="76"
+                  height="160"
+                  alt="前手"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前手</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group" id="v2-rabbit">
+          <h3>米克斯兔 · 三期精繪 <span class="state">已套用</span></h3>
+          <figure class="asset wide">
+            <a
+              class="image"
+              href="v2-illustrated-forest/rabbit/growth-style-study.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="另開原圖：米克斯兔三期精繪"
+            >
+              <img
+                src="v2-illustrated-forest/rabbit/growth-style-study.png"
+                width="2172"
+                height="779"
+                alt="由左至右為三斑點的蛋、短耳幼兔、深色耳尖與淡金飾帶的成年兔"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <p>
+                幼兔的大腿保留淡淡毛紋。兩隻兔子的尾巴修成接近球形的短絨小尾。
+              </p>
+            </figcaption>
+          </figure>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/rabbit/egg.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：米克斯兔蛋"
+              >
+                <img
+                  src="v2-illustrated-forest/rabbit/egg.png"
+                  width="307"
+                  height="368"
+                  alt="米克斯兔蛋"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption><strong>蛋</strong></figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/rabbit/juvenile.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：米克斯兔幼年"
+              >
+                <img
+                  src="v2-illustrated-forest/rabbit/juvenile.png"
+                  width="539"
+                  height="680"
+                  alt="米克斯兔幼年"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption><strong>幼年</strong></figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v2-illustrated-forest/rabbit/adult.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：米克斯兔成年"
+              >
+                <img
+                  src="v2-illustrated-forest/rabbit/adult.png"
+                  width="686"
+                  height="940"
+                  alt="米克斯兔成年"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption><strong>成年</strong></figcaption>
+            </figure>
+          </div>
+          <figure class="asset wide">
+            <a
+              class="image"
+              href="v2-illustrated-forest/rabbit/rig-preview.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="另開原圖：幼年與成年拆件合成"
+            >
+              <img
+                src="v2-illustrated-forest/rabbit/rig-preview.png"
+                width="1200"
+                height="330"
+                alt="左三格為幼年兔，右三格為成年兔，各展示原位與兩個關節擺動姿勢"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <strong>拆件合成</strong> ·
+              左三格幼年，右三格成年。各組由左至右為原位和兩個擺動姿勢。
+            </figcaption>
+          </figure>
+          <details>
+            <summary>定案 PNG 與骨架定位</summary>
+            <ul>
+              <li>
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_egg.png"
+                  >蛋</a
+                >
+              </li>
+              <li>
+                幼年　<a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_juvenile_tail.png"
+                  >尾巴</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_juvenile_body.png"
+                  >身體</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_juvenile_leg_back.png"
+                  >後腳</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_juvenile_leg_front.png"
+                  >前腳</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_juvenile_head.png"
+                  >頭部</a
+                >
+              </li>
+              <li>
+                成年　<a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_adult_tail.png"
+                  >尾巴</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_adult_body.png"
+                  >身體</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_adult_leg_back.png"
+                  >後腳</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_adult_leg_front.png"
+                  >前腳</a
+                >
+                ·
+                <a
+                  href="v2-illustrated-forest/rabbit/sprites/pet_rabbit_mix_adult_head.png"
+                  >頭部</a
+                >
+              </li>
+              <li>
+                <a href="v2-illustrated-forest/rabbit/sprites/rig-layout.json"
+                  >各部件座標、錨點與圖層順序</a
+                >
+              </li>
+            </ul>
+          </details>
+        </section>
+      </section>
+      <section class="volume" id="v1" aria-labelledby="title-v1">
+        <div class="intro">
+          <h2 id="title-v1">第一版 · 原始素材</h2>
+          <p>
+            原始 34
+            組遊戲圖像，包含三層森林場景、節慶裝飾、主角與米克斯兔拆件，另收錄
+            App 圖示及兩張概念稿。
+          </p>
+        </div>
+        <section class="group">
+          <h3>原始場景</h3>
+          <div class="grid">
+            <figure class="asset wide">
+              <a
+                class="image"
+                href="v1-original/bg_far.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：遠景山林"
+              >
+                <img
+                  src="v1-original/bg_far.png"
+                  width="1024"
+                  height="512"
+                  alt="遠景山林"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>遠景山林</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset wide">
+              <a
+                class="image"
+                href="v1-original/bg_mid.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：中景草地"
+              >
+                <img
+                  src="v1-original/bg_mid.png"
+                  width="1024"
+                  height="512"
+                  alt="中景草地"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>中景草地</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset wide">
+              <a
+                class="image"
+                href="v1-original/bg_fore.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前景步道"
+              >
+                <img
+                  src="v1-original/bg_fore.png"
+                  width="1024"
+                  height="320"
+                  alt="前景步道"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前景步道</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>原始聖誕裝飾</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/holiday_christmas_particle.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：雪花粒子"
+              >
+                <img
+                  src="v1-original/holiday_christmas_particle.png"
+                  width="32"
+                  height="32"
+                  alt="雪花粒子"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>雪花粒子</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/holiday_christmas_prop_1.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：彩燈灌木"
+              >
+                <img
+                  src="v1-original/holiday_christmas_prop_1.png"
+                  width="180"
+                  height="140"
+                  alt="彩燈灌木"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>彩燈灌木</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/holiday_christmas_prop_2.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：小雪堆"
+              >
+                <img
+                  src="v1-original/holiday_christmas_prop_2.png"
+                  width="160"
+                  height="90"
+                  alt="小雪堆"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>小雪堆</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>主角拆件</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/hero_hair_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後髮"
+              >
+                <img
+                  src="v1-original/hero_hair_back.png"
+                  width="220"
+                  height="300"
+                  alt="後髮"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後髮</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/hero_leg_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後腿"
+              >
+                <img
+                  src="v1-original/hero_leg_back.png"
+                  width="90"
+                  height="140"
+                  alt="後腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/hero_arm_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後手"
+              >
+                <img
+                  src="v1-original/hero_arm_back.png"
+                  width="70"
+                  height="150"
+                  alt="後手"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後手</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/hero_torso_dress.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：身體與洋裝"
+              >
+                <img
+                  src="v1-original/hero_torso_dress.png"
+                  width="190"
+                  height="230"
+                  alt="身體與洋裝"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>身體與洋裝</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/hero_leg_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前腿"
+              >
+                <img
+                  src="v1-original/hero_leg_front.png"
+                  width="90"
+                  height="140"
+                  alt="前腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/hero_head_face.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：頭部與臉"
+              >
+                <img
+                  src="v1-original/hero_head_face.png"
+                  width="180"
+                  height="190"
+                  alt="頭部與臉"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>頭部與臉</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/hero_arm_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前手"
+              >
+                <img
+                  src="v1-original/hero_arm_front.png"
+                  width="76"
+                  height="160"
+                  alt="前手"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前手</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>米克斯兔 · 蛋</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_egg.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：寵物蛋"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_egg.png"
+                  width="112"
+                  height="136"
+                  alt="寵物蛋"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>寵物蛋</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>米克斯兔 · 幼年期</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_juvenile_body.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：身體"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_juvenile_body.png"
+                  width="100"
+                  height="110"
+                  alt="身體"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>身體</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_juvenile_head.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：頭部"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_juvenile_head.png"
+                  width="96"
+                  height="110"
+                  alt="頭部"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>頭部</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_juvenile_leg_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_juvenile_leg_back.png"
+                  width="48"
+                  height="56"
+                  alt="後腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_juvenile_leg_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_juvenile_leg_front.png"
+                  width="48"
+                  height="56"
+                  alt="前腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_juvenile_tail.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：尾巴"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_juvenile_tail.png"
+                  width="36"
+                  height="36"
+                  alt="尾巴"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>尾巴</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>米克斯兔 · 青年期</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_youth_body.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：身體"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_youth_body.png"
+                  width="116"
+                  height="126"
+                  alt="身體"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>身體</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_youth_head.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：頭部"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_youth_head.png"
+                  width="108"
+                  height="130"
+                  alt="頭部"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>頭部</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_youth_leg_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_youth_leg_back.png"
+                  width="54"
+                  height="64"
+                  alt="後腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_youth_leg_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_youth_leg_front.png"
+                  width="54"
+                  height="64"
+                  alt="前腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_youth_tail.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：尾巴"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_youth_tail.png"
+                  width="42"
+                  height="42"
+                  alt="尾巴"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>尾巴</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>米克斯兔 · 壯年期</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_prime_body.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：身體"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_prime_body.png"
+                  width="134"
+                  height="144"
+                  alt="身體"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>身體</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_prime_head.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：頭部"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_prime_head.png"
+                  width="120"
+                  height="148"
+                  alt="頭部"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>頭部</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_prime_leg_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_prime_leg_back.png"
+                  width="62"
+                  height="72"
+                  alt="後腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_prime_leg_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_prime_leg_front.png"
+                  width="62"
+                  height="72"
+                  alt="前腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_prime_tail.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：尾巴"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_prime_tail.png"
+                  width="48"
+                  height="48"
+                  alt="尾巴"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>尾巴</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>米克斯兔 · 完全期</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_final_body.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：身體"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_final_body.png"
+                  width="150"
+                  height="160"
+                  alt="身體"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>身體</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_final_head.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：頭部"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_final_head.png"
+                  width="132"
+                  height="168"
+                  alt="頭部"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>頭部</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_final_leg_back.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：後腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_final_leg_back.png"
+                  width="68"
+                  height="80"
+                  alt="後腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>後腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_final_leg_front.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：前腿"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_final_leg_front.png"
+                  width="68"
+                  height="80"
+                  alt="前腿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>前腿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/pet_rabbit_mix_final_tail.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：尾巴"
+              >
+                <img
+                  src="v1-original/pet_rabbit_mix_final_tail.png"
+                  width="54"
+                  height="54"
+                  alt="尾巴"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>尾巴</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="group">
+          <h3>App 圖示與概念稿</h3>
+          <div class="grid">
+            <figure class="asset tile">
+              <a
+                class="image"
+                href="v1-original/app-icon.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：App 圖示"
+              >
+                <img
+                  src="v1-original/app-icon.png"
+                  width="1024"
+                  height="1024"
+                  alt="App 圖示"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>App 圖示</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset portrait">
+              <a
+                class="image"
+                href="v1-original/first-screen-mockup.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：首屏概念稿"
+              >
+                <img
+                  src="v1-original/first-screen-mockup.png"
+                  width="768"
+                  height="1376"
+                  alt="首屏概念稿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>首屏概念稿</strong></div>
+              </figcaption>
+            </figure>
+            <figure class="asset portrait">
+              <a
+                class="image"
+                href="v1-original/protagonist-draft.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="另開原圖：主角設計初稿"
+              >
+                <img
+                  src="v1-original/protagonist-draft.png"
+                  width="896"
+                  height="1200"
+                  alt="主角設計初稿"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="caption"><strong>主角設計初稿</strong></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <details>
+        <summary>新增版本方式</summary>
+        <p>
+          在圖集目錄新增版本資料夾，例如
+          <code>v3-new-direction/</code
+          >，存入該版的素材副本。在此頁最前面加入新版本頁籤，並新增對應的內容區段。頁籤的
+          <code>href</code> 要指向區段的 <code>id</code>，圖片連結使用相對路徑。
+        </p>
+      </details>
+    </footer>
+    <script>
+      const tabList = document.getElementById("version-tabs");
+      const tabs = Array.from(tabList.querySelectorAll("a"));
+      const panels = tabs.map((tab) =>
+        document.getElementById(tab.hash.slice(1)),
+      );
+
+      function selectVersion(selectedIndex) {
+        tabs.forEach((tab, index) => {
+          const selected = index === selectedIndex;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[index].hidden = !selected;
+        });
+      }
+
+      function selectFromURL() {
+        selectVersion(
+          Math.max(
+            0,
+            tabs.findIndex((tab) => tab.hash === location.hash),
+          ),
+        );
+      }
+
+      function switchVersion(index) {
+        selectVersion(index);
+        history.replaceState(null, "", tabs[index].hash);
+      }
+
+      tabList.setAttribute("role", "tablist");
+      tabs.forEach((tab, index) => {
+        const panel = panels[index];
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        panel.tabIndex = 0;
+
+        tab.addEventListener("click", (event) => {
+          event.preventDefault();
+          switchVersion(index);
+        });
+        tab.addEventListener("keydown", (event) => {
+          let target;
+          switch (event.key) {
+            case "ArrowLeft":
+              target = (index + tabs.length - 1) % tabs.length;
+              break;
+            case "ArrowRight":
+              target = (index + 1) % tabs.length;
+              break;
+            case "Home":
+              target = 0;
+              break;
+            case "End":
+              target = tabs.length - 1;
+              break;
+            default:
+              return;
+          }
+          event.preventDefault();
+          switchVersion(target);
+          tabs[target].focus();
+        });
       });
-    });
-    window.addEventListener('hashchange', selectFromURL);
-    selectFromURL();
-  </script>
-</body>
+      window.addEventListener("hashchange", selectFromURL);
+      selectFromURL();
+    </script>
+  </body>
 </html>

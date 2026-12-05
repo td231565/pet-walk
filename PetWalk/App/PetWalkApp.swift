@@ -64,14 +64,14 @@ struct PetWalkApp: App {
                     }
                     .task {
                         motionService.startMonitoring()
-                        try? await coordinator.syncNow()
+                        await syncStepsWhenActive()
                     }
                     .onChange(of: scenePhase) { _, newPhase in
                         switch newPhase {
                         case .active:
                             motionService.startMonitoring()
                             Task {
-                                try? await coordinator.syncNow()
+                                await syncStepsWhenActive()
                             }
                         case .background:
                             motionService.stopMonitoring()
@@ -85,5 +85,12 @@ struct PetWalkApp: App {
             }
             .modelContainer(modelContainer)
         }
+    }
+
+    private func syncStepsWhenActive() async {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["PETWALK_UI_TEST_SKIP_HEALTH_SYNC"] == "1" { return }
+        #endif
+        try? await coordinator.syncNow()
     }
 }

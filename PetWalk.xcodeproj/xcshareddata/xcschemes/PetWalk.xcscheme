@@ -34,6 +34,20 @@
                ReferencedContainer = "container:PetWalk.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D378C2AA52EA4CD2BFF84A34"
+               BuildableName = "PetWalkUITests.xctest"
+               BlueprintName = "PetWalkUITests"
+               ReferencedContainer = "container:PetWalk.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -58,6 +72,16 @@
                BlueprintIdentifier = "0819ACF834DB34CF12A1C07BA0F44A0C"
                BuildableName = "PetWalkTests.xctest"
                BlueprintName = "PetWalkTests"
+               ReferencedContainer = "container:PetWalk.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D378C2AA52EA4CD2BFF84A34"
+               BuildableName = "PetWalkUITests.xctest"
+               BlueprintName = "PetWalkUITests"
                ReferencedContainer = "container:PetWalk.xcodeproj">
             </BuildableReference>
          </TestableReference>

@@ -71,30 +71,6 @@ final class E2ETier2BoundaryTests: XCTestCase {
     }
 
     @MainActor
-    private func measureForeScrollDistance(scene: WalkScene, frames: Int, dt: TimeInterval, startTime: inout TimeInterval) -> CGFloat {
-        guard let bgFore = scene.childNode(withName: "bg_fore"), !bgFore.children.isEmpty else {
-            return 0
-        }
-        var total: CGFloat = 0
-        var prevXs = bgFore.children.map { $0.position.x }
-        for _ in 0..<frames {
-            startTime += dt
-            scene.update(startTime)
-            let newXs = bgFore.children.map { $0.position.x }
-            let deltas = zip(prevXs, newXs).compactMap { prev, curr -> CGFloat? in
-                let d = prev - curr
-                // Ignore wrap jumps where tile resets across screen
-                return (d >= 0 && d < 200) ? d : nil
-            }
-            if let stepDelta = deltas.first {
-                total += stepDelta
-            }
-            prevXs = newXs
-        }
-        return total
-    }
-
-    @MainActor
     private func findControls(in root: UIView) -> [UIControl] {
         var controls: [UIControl] = []
         if let ctrl = root as? UIControl {
@@ -425,7 +401,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
 
         let reloaded = try XCTUnwrap(ModelContext(container).fetch(FetchDescriptor<PetRecord>()).first(where: { $0.id == pet.id }))
         XCTAssertEqual(reloaded.accumulatedSteps, 1_000_000)
-        XCTAssertEqual(reloaded.growthStage, .final)
+        XCTAssertEqual(reloaded.growthStage, .adult)
     }
 
     @MainActor
@@ -472,35 +448,16 @@ final class E2ETier2BoundaryTests: XCTestCase {
         XCTAssertEqual(GrowthStage.stage(for: 1500), .egg)
         XCTAssertEqual(GrowthStage.progress(for: 1500), 1.0, accuracy: 1e-6)
         XCTAssertEqual(GrowthStage.stage(for: 1501), .juvenile)
-        XCTAssertEqual(GrowthStage.progress(for: 1501), 1.0 / 6500.0, accuracy: 1e-6)
+        XCTAssertEqual(GrowthStage.progress(for: 1501), 1.0 / 8500.0, accuracy: 1e-6)
     }
 
-    func test_T2_F5_juvenileToYouthBoundaryTriple() {
-        XCTAssertEqual(GrowthStage.stage(for: 7999), .juvenile)
-        XCTAssertEqual(GrowthStage.progress(for: 7999), 6499.0 / 6500.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.stage(for: 8000), .juvenile)
-        XCTAssertEqual(GrowthStage.progress(for: 8000), 1.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.stage(for: 8001), .youth)
-        XCTAssertEqual(GrowthStage.progress(for: 8001), 1.0 / 11000.0, accuracy: 1e-6)
-    }
-
-    func test_T2_F5_youthToPrimeBoundaryTriple() {
-        XCTAssertEqual(GrowthStage.stage(for: 18999), .youth)
-        XCTAssertEqual(GrowthStage.progress(for: 18999), 10999.0 / 11000.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.stage(for: 19000), .youth)
-        XCTAssertEqual(GrowthStage.progress(for: 19000), 1.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.stage(for: 19001), .prime)
-        XCTAssertEqual(GrowthStage.progress(for: 19001), 1.0 / 15000.0, accuracy: 1e-6)
-    }
-
-    func test_T2_F5_primeToFinalBoundaryAndExtremeLargeValues() {
-        XCTAssertEqual(GrowthStage.stage(for: 33999), .prime)
-        XCTAssertEqual(GrowthStage.progress(for: 33999), 14999.0 / 15000.0, accuracy: 1e-6)
-        XCTAssertEqual(GrowthStage.stage(for: 34000), .prime)
-        XCTAssertEqual(GrowthStage.progress(for: 34000), 1.0, accuracy: 1e-6)
-        for finalVal in [34001, Int.max / 2, Int.max] {
-            XCTAssertEqual(GrowthStage.stage(for: finalVal), .final)
-            XCTAssertEqual(GrowthStage.progress(for: finalVal), 1.0, accuracy: 1e-6)
+    func test_T2_F5_juvenileToAdultBoundaryAndExtremeSteps() {
+        XCTAssertEqual(GrowthStage.stage(for: 9_998), .juvenile)
+        XCTAssertEqual(GrowthStage.stage(for: 9_999), .juvenile)
+        XCTAssertEqual(GrowthStage.progress(for: 9_999), 8499.0 / 8500.0, accuracy: 1e-6)
+        for steps in [10_000, 10_001, Int.max] {
+            XCTAssertEqual(GrowthStage.stage(for: steps), .adult)
+            XCTAssertEqual(GrowthStage.progress(for: steps), 1, accuracy: 1e-6)
         }
     }
 
@@ -761,7 +718,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
         try await coordinator.syncNow()
 
         XCTAssertEqual(pet.accumulatedSteps, 34_501)
-        XCTAssertEqual(pet.growthStage, .final)
+        XCTAssertEqual(pet.growthStage, .adult)
         XCTAssertEqual(appState.totalLifetimeSteps, 34_501)
     }
 
@@ -1074,55 +1031,55 @@ final class E2ETier2BoundaryTests: XCTestCase {
     func test_T2_F11_briefIdleDropoutUnder2sKeepsWalk() {
         let service = MotionStateService(idleDebounceInterval: 2.0)
         let t0 = Date(timeIntervalSince1970: 1_000_000)
-        _ = service.process(rawState: .walk, at: t0)
-        _ = service.process(rawState: .walk, at: t0.addingTimeInterval(0.5))
-        XCTAssertEqual(service.currentState, .walk)
+        _ = service.process(rawState: .moving, at: t0)
+        _ = service.process(rawState: .moving, at: t0.addingTimeInterval(0.5))
+        XCTAssertEqual(service.currentState, .moving)
 
         let t1 = t0.addingTimeInterval(1.0)
-        XCTAssertEqual(service.process(rawState: .idle, at: t1), .walk)
-        XCTAssertEqual(service.process(rawState: .idle, at: t1.addingTimeInterval(1.99)), .walk)
-        XCTAssertEqual(service.process(rawState: .walk, at: t1.addingTimeInterval(2.00)), .walk)
-        XCTAssertEqual(service.currentState, .walk)
+        XCTAssertEqual(service.process(rawState: .idle, at: t1), .moving)
+        XCTAssertEqual(service.process(rawState: .idle, at: t1.addingTimeInterval(1.99)), .moving)
+        XCTAssertEqual(service.process(rawState: .moving, at: t1.addingTimeInterval(2.00)), .moving)
+        XCTAssertEqual(service.currentState, .moving)
     }
 
     @MainActor
     func test_T2_F11_exact2sIdleThresholdCommitsIdle() {
         let service = MotionStateService(idleDebounceInterval: 2.0)
         let t0 = Date(timeIntervalSince1970: 1_000_000)
-        _ = service.process(rawState: .walk, at: t0)
+        _ = service.process(rawState: .moving, at: t0)
 
         let t1 = t0.addingTimeInterval(1.0)
-        XCTAssertEqual(service.process(rawState: .idle, at: t1), .walk)
-        XCTAssertEqual(service.process(rawState: .idle, at: t1.addingTimeInterval(1.99)), .walk)
+        XCTAssertEqual(service.process(rawState: .idle, at: t1), .moving)
+        XCTAssertEqual(service.process(rawState: .idle, at: t1.addingTimeInterval(1.99)), .moving)
         XCTAssertEqual(service.process(rawState: .idle, at: t1.addingTimeInterval(2.00)), .idle)
         XCTAssertEqual(service.currentState, .idle)
     }
 
     @MainActor
-    func test_T2_F11_rapidJitterWalkIdleRunIdleWalk() {
+    func test_T2_F11_rapidJitterBetweenMovementAndIdle() {
         let service = MotionStateService(idleDebounceInterval: 2.0)
         var t = Date(timeIntervalSince1970: 1_000_000)
-        _ = service.process(rawState: .walk, at: t)
+        _ = service.process(rawState: .moving, at: t)
 
         t = t.addingTimeInterval(0.3)
         XCTAssertNotEqual(service.process(rawState: .idle, at: t), .idle)
         t = t.addingTimeInterval(0.2)
-        XCTAssertNotEqual(service.process(rawState: .run, at: t), .idle)
+        XCTAssertNotEqual(service.process(rawState: .moving, at: t), .idle)
         t = t.addingTimeInterval(0.4)
         XCTAssertNotEqual(service.process(rawState: .idle, at: t), .idle)
         t = t.addingTimeInterval(0.2)
-        let finalState = service.process(rawState: .walk, at: t)
-        XCTAssertEqual(finalState, .walk)
+        let finalState = service.process(rawState: .moving, at: t)
+        XCTAssertEqual(finalState, .moving)
     }
 
     @MainActor
     func test_T2_F11_nonMonotonicOrEqualTimestampsSafe() {
         let service = MotionStateService(idleDebounceInterval: 2.0)
         let t0 = Date(timeIntervalSince1970: 1_000_000)
-        _ = service.process(rawState: .walk, at: t0)
-        XCTAssertEqual(service.process(rawState: .idle, at: t0), .walk)
-        XCTAssertEqual(service.process(rawState: .idle, at: t0.addingTimeInterval(-5.0)), .walk)
-        XCTAssertEqual(service.currentState, .walk)
+        _ = service.process(rawState: .moving, at: t0)
+        XCTAssertEqual(service.process(rawState: .idle, at: t0), .moving)
+        XCTAssertEqual(service.process(rawState: .idle, at: t0.addingTimeInterval(-5.0)), .moving)
+        XCTAssertEqual(service.currentState, .moving)
     }
 
     @MainActor
@@ -1155,7 +1112,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
         XCTAssertNil(snapSameInstantUTC)
     }
 
-    // MARK: - F13: WalkScene 4-Layer Parallax & Lighting (5 Boundary/Negative Tests)
+    // MARK: - F13: WalkScene scenery and foreground boundaries
 
     @MainActor
     func test_T2_F13_sceneResizeDoesNotCrashOrProduceNaN() {
@@ -1165,7 +1122,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
 
         for targetSize in [CGSize(width: 390, height: 844), CGSize(width: 430, height: 932), CGSize(width: 320, height: 568)] {
             scene.size = targetSize
-            scene.update(motionState: .walk, holidayTheme: env, activePet: pet)
+            scene.update(motionState: .moving, holidayTheme: env, activePet: pet)
             E2ETestSupport.stepScene(scene, frames: 3)
 
             for child in scene.children {
@@ -1173,9 +1130,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
                 XCTAssertFalse(child.position.y.isNaN || child.position.y.isInfinite)
                 XCTAssertFalse(child.xScale.isNaN || child.yScale.isNaN)
             }
-            if let bgFore = scene.childNode(withName: "bg_fore") {
-                XCTAssertGreaterThanOrEqual(bgFore.children.count, 2)
-            }
+            XCTAssertEqual(scene.childNode(withName: "scene_foreground")?.children.count, 4)
         }
     }
 
@@ -1183,11 +1138,11 @@ final class E2ETier2BoundaryTests: XCTestCase {
     func test_T2_F13_nilActivePetHandledSafely() {
         let (_, scene) = E2ETestSupport.makeHostedWalkScene()
         let env = HolidayTheme.theme(for: E2ETestSupport.makeDate(year: 2026, month: 3, day: 15, hour: 12), calendar: E2ETestSupport.taipeiCalendar)
-        scene.update(motionState: .walk, holidayTheme: env, activePet: nil)
+        scene.update(motionState: .moving, holidayTheme: env, activePet: nil)
         E2ETestSupport.stepScene(scene, frames: 5)
 
-        XCTAssertNotNil(scene.childNode(withName: "sky_gradient"))
-        XCTAssertNotNil(scene.childNode(withName: "bg_far"))
+        XCTAssertNotNil(scene.childNode(withName: "bg_forest_default"))
+        XCTAssertEqual(scene.childNode(withName: "scene_foreground")?.children.count, 4)
         XCTAssertNotNil(scene.childNode(withName: "hero"))
     }
 
@@ -1200,20 +1155,19 @@ final class E2ETier2BoundaryTests: XCTestCase {
         let janEnv = HolidayTheme.theme(for: E2ETestSupport.makeDate(year: 2027, month: 1, day: 5, hour: 12, calendar: cal), calendar: cal)
         let pet = PetRecord(id: UUID(), breedId: "rabbit_mix", species: "rabbit", tierLevel: 0, slotType: "ground", accumulatedSteps: 2000, createdAt: Date())
 
-        scene.update(motionState: .run, holidayTheme: decEnv, activePet: pet)
+        scene.update(motionState: .moving, holidayTheme: decEnv, activePet: pet)
         E2ETestSupport.stepScene(scene, frames: 3)
-        XCTAssertNil(scene.childNode(withName: "holiday_snow_far"))
-        XCTAssertNotNil(scene.childNode(withName: "holiday_prop_1"))
+        XCTAssertNotNil(scene.childNode(withName: "bg_christmas_woodland"))
+        let christmasProps = scene.childNode(withName: "scene_foreground")?.children ?? []
+        XCTAssertEqual(christmasProps.count, 3)
 
-        scene.update(motionState: .walk, holidayTheme: janEnv, activePet: pet)
+        scene.update(motionState: .moving, holidayTheme: janEnv, activePet: pet)
         E2ETestSupport.stepScene(scene, frames: 3)
 
-        for holidayName in ["holiday_snow_far", "holiday_snow_near", "holiday_prop_1", "holiday_prop_2", "holiday_prop_3"] {
-            if let node = scene.childNode(withName: holidayName) {
-                let emitterBirthZero = (node as? SKEmitterNode)?.particleBirthRate == 0
-                XCTAssertTrue(node.isHidden || node.alpha == 0 || emitterBirthZero, "\(holidayName) should be removed or deactivated in Jan")
-            }
-        }
+        XCTAssertNil(scene.childNode(withName: "bg_christmas_woodland"))
+        XCTAssertNotNil(scene.childNode(withName: "bg_forest_default"))
+        XCTAssertTrue(christmasProps.allSatisfy { $0.parent == nil })
+        XCTAssertEqual(scene.childNode(withName: "scene_foreground")?.children.count, 4)
     }
 
     @MainActor
@@ -1223,11 +1177,11 @@ final class E2ETier2BoundaryTests: XCTestCase {
         let decNight = HolidayTheme.theme(for: E2ETestSupport.makeDate(year: 2026, month: 12, day: 24, hour: 21, calendar: cal), calendar: cal)
         let pet = PetRecord(id: UUID(), breedId: "rabbit_mix", species: "rabbit", tierLevel: 0, slotType: "ground", accumulatedSteps: 2000, createdAt: Date())
 
-        scene.update(motionState: .run, holidayTheme: decNight, activePet: pet)
+        scene.update(motionState: .moving, holidayTheme: decNight, activePet: pet)
         let initialTotalNodes = totalDescendantCount(of: scene)
 
         for _ in 0..<50 {
-            scene.update(motionState: .run, holidayTheme: decNight, activePet: pet)
+            scene.update(motionState: .moving, holidayTheme: decNight, activePet: pet)
         }
         XCTAssertEqual(totalDescendantCount(of: scene), initialTotalNodes)
     }
@@ -1238,21 +1192,14 @@ final class E2ETier2BoundaryTests: XCTestCase {
         let env = HolidayTheme.theme(for: E2ETestSupport.makeDate(year: 2026, month: 3, day: 15, hour: 12), calendar: E2ETestSupport.taipeiCalendar)
         let pet = PetRecord(id: UUID(), breedId: "rabbit_mix", species: "rabbit", tierLevel: 0, slotType: "ground", accumulatedSteps: 0, createdAt: Date())
 
-        scene.update(motionState: .run, holidayTheme: env, activePet: pet)
+        scene.update(motionState: .moving, holidayTheme: env, activePet: pet)
+        guard let first = scene.childNode(withName: "scene_foreground")?.children.first else {
+            return XCTFail("Expected forest foreground")
+        }
+        let start = first.position.x
         scene.update(0.0)
         scene.update(10.0)
-
-        for layerName in ["bg_far", "bg_mid", "bg_fore"] {
-            let layer = try? XCTUnwrap(scene.childNode(withName: layerName))
-            let tiles = layer?.children.compactMap { $0 as? SKSpriteNode } ?? []
-            XCTAssertGreaterThanOrEqual(tiles.count, 2)
-            let frames = tiles.map { $0.frame }.sorted { $0.minX < $1.minX }
-            if frames.count >= 2 {
-                XCTAssertLessThanOrEqual(frames[0].minX, 1.0, "\(layerName) left edge gap after large dt")
-                XCTAssertGreaterThanOrEqual(frames[1].maxX, scene.size.width - 1.0, "\(layerName) right edge gap after large dt")
-                XCTAssertLessThanOrEqual(frames[1].minX - frames[0].maxX, 2.0, "\(layerName) seam gap between tiles after large dt")
-            }
-        }
+        XCTAssertEqual(start - first.position.x, 5.5, accuracy: 0.01)
     }
 
     // MARK: - F14: CharacterRigNode (7-Part Hero) (5 Boundary/Negative Tests)
@@ -1261,9 +1208,9 @@ final class E2ETier2BoundaryTests: XCTestCase {
     func test_T2_F14_repeatedUpdateAnimationDoesNotStackActions() {
         let hero = CharacterRigNode()
         for _ in 0..<20 {
-            hero.updateAnimation(for: .walk)
+            hero.updateAnimation(for: .moving)
         }
-        let partNames = ["hero_hair_back", "hero_leg_back", "hero_arm_back", "hero_torso_dress", "hero_leg_front", "hero_head_face", "hero_arm_front"]
+        let partNames = ["hero_hair_back", "hero_leg_back", "hero_leg_front", "hero_arm_back", "hero_torso_dress", "hero_head_face", "hero_arm_front"]
         for (idx, name) in partNames.enumerated() {
             let node = hero.childNode(withName: name)
             XCTAssertNotNil(node)
@@ -1274,13 +1221,13 @@ final class E2ETier2BoundaryTests: XCTestCase {
     @MainActor
     func test_T2_F14_rapidMotionStateSwitchingPreservesRigIntegrity() {
         let hero = CharacterRigNode()
-        let cycle: [MotionState] = [.idle, .run, .walk, .idle, .run]
+        let cycle: [MotionState] = [.idle, .moving, .idle, .moving]
         for _ in 0..<10 {
             for state in cycle {
                 hero.updateAnimation(for: state)
             }
         }
-        let partNames = ["hero_hair_back", "hero_leg_back", "hero_arm_back", "hero_torso_dress", "hero_leg_front", "hero_head_face", "hero_arm_front"]
+        let partNames = ["hero_hair_back", "hero_leg_back", "hero_leg_front", "hero_arm_back", "hero_torso_dress", "hero_head_face", "hero_arm_front"]
         for (idx, name) in partNames.enumerated() {
             let part = hero.childNode(withName: name) as? SKSpriteNode
             XCTAssertNotNil(part)
@@ -1297,7 +1244,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
         let env = HolidayTheme.theme(for: E2ETestSupport.makeDate(year: 2026, month: 3, day: 15, hour: 12), calendar: E2ETestSupport.taipeiCalendar)
         let pet = PetRecord(id: UUID(), breedId: "rabbit_mix", species: "rabbit", tierLevel: 0, slotType: "ground", accumulatedSteps: 0, createdAt: Date())
 
-        for state in [MotionState.idle, .walk, .run] {
+        for state in MotionState.allCases {
             scene.update(motionState: state, holidayTheme: env, activePet: pet)
             E2ETestSupport.stepScene(scene, frames: 5)
         }
@@ -1308,10 +1255,10 @@ final class E2ETier2BoundaryTests: XCTestCase {
             ("hero_torso_dress", CGPoint(x: 0.50, y: 0.50)),
             ("hero_head_face", CGPoint(x: 0.48, y: 0.15)),
             ("hero_hair_back", CGPoint(x: 0.65, y: 0.85)),
-            ("hero_arm_back", CGPoint(x: 0.50, y: 0.85)),
-            ("hero_arm_front", CGPoint(x: 0.50, y: 0.85)),
-            ("hero_leg_back", CGPoint(x: 0.50, y: 0.90)),
-            ("hero_leg_front", CGPoint(x: 0.50, y: 0.90))
+            ("hero_arm_back", CGPoint(x: 38.0 / 70.0, y: 134.0 / 150.0)),
+            ("hero_arm_front", CGPoint(x: 39.0 / 76.0, y: 148.0 / 160.0)),
+            ("hero_leg_back", CGPoint(x: 43.0 / 90.0, y: 1)),
+            ("hero_leg_front", CGPoint(x: 39.0 / 90.0, y: 1))
         ]
         for (name, anchor) in expectedAnchors {
             let part = hero?.childNode(withName: name) as? SKSpriteNode
@@ -1325,7 +1272,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
     func test_T2_F14_heroDimensionsStayPositiveUnderSmallScene() {
         let (_, scene) = E2ETestSupport.makeHostedWalkScene(size: CGSize(width: 200, height: 400))
         let env = HolidayTheme.theme(for: E2ETestSupport.makeDate(year: 2026, month: 3, day: 15, hour: 12), calendar: E2ETestSupport.taipeiCalendar)
-        scene.update(motionState: .walk, holidayTheme: env, activePet: nil)
+        scene.update(motionState: .moving, holidayTheme: env, activePet: nil)
         let hero = scene.childNode(withName: "hero")
         XCTAssertNotNil(hero)
         let frame = hero?.calculateAccumulatedFrame() ?? .zero
@@ -1366,7 +1313,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
     @MainActor
     func test_T2_F15_postEggStageTransitionsReuseWithoutDuplication() {
         let petRig = PetRigNode()
-        for stage in [GrowthStage.juvenile, .youth, .prime, .final] {
+        for stage in [GrowthStage.juvenile, .adult] {
             petRig.configure(breedId: "rabbit_mix", stage: stage)
             let activeParts = ["leg_back", "tail", "body", "leg_front", "head"].compactMap { petRig.childNode(withName: $0) }
             XCTAssertEqual(activeParts.count, 5)
@@ -1374,7 +1321,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
         }
         petRig.configure(breedId: "rabbit_mix", stage: .egg)
         XCTAssertEqual(petRig.children.filter { !$0.isHidden }.count, 1)
-        petRig.configure(breedId: "rabbit_mix", stage: .final)
+        petRig.configure(breedId: "rabbit_mix", stage: .adult)
         XCTAssertEqual(petRig.children.filter { !$0.isHidden }.count, 5)
     }
 
@@ -1391,7 +1338,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
         let (_, scene) = E2ETestSupport.makeHostedWalkScene(size: CGSize(width: 390, height: 844))
         let env = HolidayTheme.theme(for: E2ETestSupport.makeDate(year: 2026, month: 3, day: 15, hour: 12), calendar: E2ETestSupport.taipeiCalendar)
         let finalPet = PetRecord(id: UUID(), breedId: "rabbit_mix", species: "rabbit", tierLevel: 0, slotType: "ground", accumulatedSteps: 40_000, createdAt: Date())
-        scene.update(motionState: .walk, holidayTheme: env, activePet: finalPet)
+        scene.update(motionState: .moving, holidayTheme: env, activePet: finalPet)
 
         let slot1 = scene.childNode(withName: "pet_slot_1")
         let slot2 = scene.childNode(withName: "pet_slot_2_anchor")
@@ -1404,13 +1351,13 @@ final class E2ETier2BoundaryTests: XCTestCase {
     @MainActor
     func test_T2_F15_repeatedAnimationSwitchPreservesPartZOrder() {
         let petRig = PetRigNode()
-        petRig.configure(breedId: "rabbit_mix", stage: .prime)
+        petRig.configure(breedId: "rabbit_mix", stage: .adult)
         for _ in 0..<15 {
-            for state in [MotionState.idle, .walk, .run] {
+            for state in MotionState.allCases {
                 petRig.updateAnimation(for: state)
             }
         }
-        let ordered = [("leg_back", 1), ("tail", 2), ("body", 3), ("leg_front", 4), ("head", 5)]
+        let ordered = [("tail", 1), ("body", 2), ("leg_back", 3), ("leg_front", 4), ("head", 5)]
         for (name, z) in ordered {
             XCTAssertEqual(petRig.childNode(withName: name)?.zPosition, CGFloat(z))
         }
@@ -1443,7 +1390,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
         E2ETestSupport.pumpRunLoop(0.1)
 
         let texts = E2ETestSupport.collectAccessibilityStrings(in: window).joined(separator: " ")
-        XCTAssertTrue(texts.contains("完全期"))
+        XCTAssertTrue(texts.contains("成年"))
         XCTAssertTrue(texts.contains("50,000") || texts.contains("50000"))
         XCTAssertFalse(texts.contains("50,000 / 34,000"))
     }
@@ -1527,34 +1474,8 @@ final class E2ETier2BoundaryTests: XCTestCase {
         E2ETestSupport.pumpRunLoop(0.1)
 
         XCTAssertNotNil(E2ETestSupport.findAccessibilityElement(withIdentifier: "btn_switch_pet", in: window))
-        XCTAssertNotNil(E2ETestSupport.findAccessibilityElement(withIdentifier: "btn_encyclopedia", in: window))
+        XCTAssertNotNil(E2ETestSupport.findAccessibilityElement(withIdentifier: "btn_walk_tools", in: window))
         XCTAssertNotNil(E2ETestSupport.findAccessibilityElement(withIdentifier: "btn_settings", in: window))
-    }
-
-    @MainActor
-    func test_T2_F16_repeatedEncyclopediaTapsRemainStable() throws {
-        let container = try E2ETestSupport.makeTestContainer()
-        let context = ModelContext(container)
-        let mock = E2EMockHealthKitStepService()
-        let coordinator = StepSyncCoordinator(modelContext: context, stepService: mock, calendar: E2ETestSupport.taipeiCalendar)
-        _ = try coordinator.bootstrapIfNeeded()
-
-        let view = MainWalkView(
-            coordinator: coordinator,
-            motionService: MotionStateService(),
-            healthKitService: mock,
-            motionAuthStatusProvider: { .authorized }
-        ).modelContainer(container)
-
-        let (window, _) = E2ETestSupport.host(view)
-        defer { window.isHidden = true }
-        E2ETestSupport.pumpRunLoop(0.1)
-
-        for _ in 0..<5 {
-            _ = activateElement(withIdentifier: "btn_encyclopedia", in: window)
-            E2ETestSupport.pumpRunLoop(0.05)
-        }
-        XCTAssertNotNil(E2ETestSupport.findAccessibilityElement(withIdentifier: "btn_encyclopedia", in: window))
     }
 
     // MARK: - F17: PetPickerSheet (5 Boundary/Negative Tests)
@@ -1628,7 +1549,7 @@ final class E2ETier2BoundaryTests: XCTestCase {
 
         let strings = E2ETestSupport.collectAccessibilityStrings(in: window).joined(separator: " ")
         XCTAssertTrue(strings.contains("蛋"))
-        XCTAssertTrue(strings.contains("完全期"))
+        XCTAssertTrue(strings.contains("成年"))
         XCTAssertTrue(strings.contains("75,000") || strings.contains("75000"))
     }
 
@@ -1796,11 +1717,11 @@ final class E2ETier2BoundaryTests: XCTestCase {
 
     // MARK: - F19: Placeholder Assets.xcassets Contract (6 Boundary/Negative Tests)
 
-    func test_T2_F19_all36AssetPNGsHaveValidAlphaAndDimensions() throws {
+    func test_T2_F19_all38AssetPNGsHaveValidAlphaAndDimensions() throws {
         let required = RepoAuditHelper.requiredAssetNames
-        XCTAssertEqual(required.count, 36)
+        XCTAssertEqual(required.count, 17)
         let found = findImagesets(namedSet: Set(required))
-        XCTAssertEqual(found.count, 36, "Missing imagesets: \(Set(required).subtracting(found.keys))")
+        XCTAssertEqual(found.count, 17, "Missing imagesets: \(Set(required).subtracting(found.keys))")
 
         for name in required {
             let imagesetURL = try XCTUnwrap(found[name])
@@ -1818,11 +1739,11 @@ final class E2ETier2BoundaryTests: XCTestCase {
 
             let alpha = cgImage.alphaInfo
             let hasAlpha = alpha != .none && alpha != .noneSkipLast && alpha != .noneSkipFirst
-            XCTAssertEqual(hasAlpha, name != "bg_forest_default", "\(name) has unexpected alpha format (alphaInfo=\(alpha.rawValue))")
+            XCTAssertEqual(hasAlpha, !["bg_forest_default", "bg_christmas_woodland"].contains(name), "\(name) has unexpected alpha format (alphaInfo=\(alpha.rawValue))")
         }
     }
 
-    func test_T2_F19_all36AssetContentsJsonValid() throws {
+    func test_T2_F19_all38AssetContentsJsonValid() throws {
         let required = RepoAuditHelper.requiredAssetNames
         let found = findImagesets(namedSet: Set(required))
         for name in required {

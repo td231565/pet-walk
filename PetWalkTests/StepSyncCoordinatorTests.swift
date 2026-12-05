@@ -425,7 +425,7 @@ final class StepSyncCoordinatorTests: XCTestCase {
         XCTAssertEqual(seeded.activePet.accumulatedSteps, 1100)
     }
 
-    // 10. 完全期後持續累計（不封頂）
+    // 10. 成年後持續累計（不封頂）
     func testFinalStageAccumulatesWithoutCap() async throws {
         let day1 = try makeDate(year: 2026, month: 5, day: 10)
         let fixture = try makeFixture(initialNow: day1)
@@ -436,14 +436,14 @@ final class StepSyncCoordinatorTests: XCTestCase {
         seeded.activePet.accumulatedSteps = 34001
         seeded.appState.totalLifetimeSteps = 34001
         try fixture.context.save()
-        XCTAssertEqual(seeded.activePet.growthStage, .final)
+        XCTAssertEqual(seeded.activePet.growthStage, .adult)
 
         fixture.mockService.setSteps(1500, forDateKey: "2026-05-10")
         try await fixture.coordinator.syncNow()
 
         XCTAssertEqual(seeded.activePet.accumulatedSteps, 34501)
         XCTAssertEqual(seeded.appState.totalLifetimeSteps, 34501)
-        XCTAssertEqual(seeded.activePet.growthStage, .final)
+        XCTAssertEqual(seeded.activePet.growthStage, .adult)
     }
 
     // 11. 切換不存在的寵物應拋出 petNotFound 並保留原 activePet

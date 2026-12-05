@@ -233,12 +233,12 @@ final class E2EPrivacyAndAssetAuditTests: XCTestCase {
         }
     }
 
-    func test_Audit_F19_all36AssetImagesetsExistWithValidContentsJson() throws {
+    func test_Audit_F19_all38AssetImagesetsExistWithValidContentsJson() throws {
         let assetsRoot = RepoAuditHelper.repoRootURL().appendingPathComponent("PetWalk/Resources/Assets.xcassets")
         XCTAssertTrue(FileManager.default.fileExists(atPath: assetsRoot.path), "Missing Assets.xcassets")
 
         let discovered = RepoAuditHelper.findImagesetDirectories(under: assetsRoot)
-        XCTAssertEqual(discovered.count, 36, "Expected exactly 36 .imageset bundles (excluding AppIcon.appiconset)")
+        XCTAssertEqual(discovered.count, 20, "Expected exactly 20 .imageset bundles (excluding AppIcon.appiconset)")
 
         for assetName in RepoAuditHelper.requiredAssetNames {
             guard let imagesetURL = discovered[assetName] else {
@@ -268,7 +268,7 @@ final class E2EPrivacyAndAssetAuditTests: XCTestCase {
         }
     }
 
-    func test_Audit_F19_all36PNGsHaveValidAlphaAndDimensions() throws {
+    func test_Audit_F19_all38PNGsHaveValidAlphaAndDimensions() throws {
         let assetsRoot = RepoAuditHelper.repoRootURL().appendingPathComponent("PetWalk/Resources/Assets.xcassets")
         let discovered = RepoAuditHelper.findImagesetDirectories(under: assetsRoot)
 
@@ -303,7 +303,7 @@ final class E2EPrivacyAndAssetAuditTests: XCTestCase {
             XCTAssertGreaterThan(cgImage.width, 0, "\(assetName) width must be > 0")
             XCTAssertGreaterThan(cgImage.height, 0, "\(assetName) height must be > 0")
             XCTAssertEqual(
-                validAlphaInfos.contains(cgImage.alphaInfo), assetName != "bg_forest_default",
+                validAlphaInfos.contains(cgImage.alphaInfo), !["bg_forest_default", "bg_christmas_woodland"].contains(assetName),
                 "\(assetName) has unexpected alpha format (got alphaInfo=\(cgImage.alphaInfo.rawValue))"
             )
 
@@ -313,7 +313,7 @@ final class E2EPrivacyAndAssetAuditTests: XCTestCase {
             } else if assetName == "bg_fore" {
                 XCTAssertGreaterThanOrEqual(cgImage.width, 512, "bg_fore width must be >= 512")
                 XCTAssertGreaterThan(cgImage.width, cgImage.height, "bg_fore must be landscape (width > height)")
-            } else if assetName == "bg_forest_default" {
+            } else if ["bg_forest_default", "bg_christmas_woodland"].contains(assetName) {
                 XCTAssertGreaterThan(cgImage.height, cgImage.width, "Default forest must be portrait")
             } else if assetName == "holiday_christmas_particle" {
                 XCTAssertEqual(cgImage.width, cgImage.height, "holiday_christmas_particle should be square")
@@ -322,7 +322,7 @@ final class E2EPrivacyAndAssetAuditTests: XCTestCase {
         }
     }
 
-    func test_Audit_F19_all36AssetsLoadViaSKTextureInAppBundle() {
+    func test_Audit_F19_all38AssetsLoadViaSKTextureInAppBundle() {
         for assetName in RepoAuditHelper.requiredAssetNames {
             XCTAssertNotNil(
                 UIImage(named: assetName, in: .main, compatibleWith: nil),

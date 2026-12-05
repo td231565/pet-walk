@@ -163,43 +163,6 @@ final class M5ViewsAndAppTests: XCTestCase {
         hostWindow(view, container: container, size: size).rootView
     }
 
-    private func collectPresentedStrings(from window: UIWindow) -> [String] {
-        var strings: [String] = []
-        var current = window.rootViewController?.presentedViewController
-        var visitedVCs = Set<ObjectIdentifier>()
-
-        while let vc = current {
-            let id = ObjectIdentifier(vc)
-            guard !visitedVCs.contains(id) else { break }
-            visitedVCs.insert(id)
-
-            if let alert = vc as? UIAlertController {
-                if let title = alert.title, !title.isEmpty {
-                    strings.append(title)
-                }
-                if let message = alert.message, !message.isEmpty {
-                    strings.append(message)
-                }
-                for action in alert.actions {
-                    if let title = action.title, !title.isEmpty {
-                        strings.append(title)
-                    }
-                }
-            }
-            if let presentedView = vc.view {
-                strings.append(contentsOf: collectAllStrings(in: presentedView))
-            }
-            current = vc.presentedViewController
-        }
-
-        if let sceneWindows = window.windowScene?.windows {
-            for sceneWindow in sceneWindows where sceneWindow !== window && !sceneWindow.isHidden {
-                strings.append(contentsOf: collectAllStrings(in: sceneWindow))
-            }
-        }
-        return strings
-    }
-
     private func pumpRunLoop(seconds: TimeInterval = 0.08) {
         let deadline = Date().addingTimeInterval(seconds)
         while Date() < deadline {
@@ -346,7 +309,7 @@ final class M5ViewsAndAppTests: XCTestCase {
         try context.save()
 
         let motionService = MotionStateService()
-        let (window, rootView) = hostWindow(
+        let (_, rootView) = hostWindow(
             MainWalkView(
                 coordinator: coordinator,
                 motionService: motionService,
@@ -359,27 +322,27 @@ final class M5ViewsAndAppTests: XCTestCase {
         let todayNode = try XCTUnwrap(findElement(withIdentifier: "hud_today_steps", in: rootView))
         XCTAssertTrue((todayNode.accessibilityLabel ?? "").contains("今日步數 4,850"))
 
-        XCTAssertEqual(Int((GrowthStage.progress(for: 4850) * 100).rounded()), 52)
+        XCTAssertEqual(Int((GrowthStage.progress(for: 4850) * 100).rounded()), 39)
         let progressNode = try XCTUnwrap(findElement(withIdentifier: "hud_progress_bar", in: rootView))
-        XCTAssertEqual(progressNode.accessibilityValue, "52%")
+        XCTAssertEqual(progressNode.accessibilityValue, "39%")
 
         let statusNode = try XCTUnwrap(findElement(withIdentifier: "hud_pet_status", in: rootView))
-        XCTAssertEqual(statusNode.accessibilityLabel, "米克斯兔 · 幼年期")
+        XCTAssertEqual(statusNode.accessibilityLabel, "米克斯兔 · 幼年")
 
         let petStepsNode = try XCTUnwrap(findElement(withIdentifier: "hud_pet_steps", in: rootView))
-        XCTAssertEqual(petStepsNode.accessibilityLabel, "4,850 / 8,000 步")
+        XCTAssertEqual(petStepsNode.accessibilityLabel, "4,850 / 10,000 步")
 
         XCTAssertNotNil(findElement(withIdentifier: "btn_switch_pet", in: rootView))
-        let encyclopediaNode = try XCTUnwrap(findElement(withIdentifier: "btn_encyclopedia", in: rootView))
-        if let control = encyclopediaNode as? UIControl {
+        let walkToolsNode = try XCTUnwrap(findElement(withIdentifier: "btn_walk_tools", in: rootView))
+        if let control = walkToolsNode as? UIControl {
             XCTAssertTrue(control.isEnabled)
         }
         XCTAssertNotNil(findElement(withIdentifier: "btn_settings", in: rootView))
 
         let strings = collectAllStrings(in: rootView).joined(separator: " ")
-        XCTAssertTrue(strings.contains("未開放"))
+        XCTAssertTrue(strings.contains("散步工具"))
 
-        // Mutate to .final stage and verify uncapped display + @Query reactivity
+        // Mutate to .adult stage and verify uncapped display + @Query reactivity
         seeded.activePet.accumulatedSteps = 50_000
         try context.save()
         pumpRunLoop(seconds: 0.15)
@@ -388,20 +351,13 @@ final class M5ViewsAndAppTests: XCTestCase {
         XCTAssertEqual(finalProgressNode.accessibilityValue, "100%")
 
         let finalStatus = try XCTUnwrap(findElement(withIdentifier: "hud_pet_status", in: rootView))
-        XCTAssertEqual(finalStatus.accessibilityLabel, "米克斯兔 · 完全期")
+        XCTAssertEqual(finalStatus.accessibilityLabel, "米克斯兔 · 成年")
 
         let finalSteps = try XCTUnwrap(findElement(withIdentifier: "hud_pet_steps", in: rootView))
         let finalLabel = finalSteps.accessibilityLabel ?? ""
         XCTAssertTrue(finalLabel.contains("已完全成長"))
         XCTAssertTrue(finalLabel.contains("50,000"))
         XCTAssertFalse(finalLabel.contains("/ 34,000"))
-
-        XCTAssertTrue(activateElement(withIdentifier: "btn_encyclopedia", in: rootView))
-        pumpRunLoop(seconds: 0.2)
-        let presentedAlertStrings = collectPresentedStrings(from: window).joined(separator: " ")
-        XCTAssertTrue(presentedAlertStrings.contains("敬請期待"))
-        window.rootViewController?.dismiss(animated: false)
-        pumpRunLoop(seconds: 0.08)
     }
 
     func testAppAppearanceUpdatesPresentedViewAndRestoresSystemStyle() throws {

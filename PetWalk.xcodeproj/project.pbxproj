@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6EFB5FF2C5E94191AE4E1101 /* RabbitSprites in Resources */ = {isa = PBXBuildFile; fileRef = 6EFB5FF2C5E94191AE4E1102 /* RabbitSprites */; };
 		0E4847CC20FE4767B1FE431E /* AppAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10949AD553AB48F2B70A41F8 /* AppAppearance.swift */; };
 		190DA69BD05CC32D997C4074 /* E2ETier1FeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0AB3156A5B97A8210A2A1F2 /* E2ETier1FeatureTests.swift */; };
 		2AC907A4BE10BADD489689A2A5EB517B /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E82E10461E96C22FEB9E7CF4F3141C76 /* SpriteKit.framework */; };
@@ -38,10 +39,16 @@
 		E905D0A528ABE02867706C8C /* MotionStateServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE3084A71121B21BEB57AC9 /* MotionStateServiceTests.swift */; };
 		EDA791BE2678709ACC4D1B4E /* StepSyncCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C020E429A7442A8F34704AAA /* StepSyncCoordinator.swift */; };
 		F3281BC0960D765ACF372523 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FD1F9BB4FDCC1FDD7E5691 /* SettingsView.swift */; };
+		D378C2AA52EA4CD2BFF84A23 /* WalkToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D378C2AA52EA4CD2BFF84A22 /* WalkToolsView.swift */; };
 		F84945A7425D7D8FF8C0FBFA /* HealthKitStepService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C32412CD74C6456FFE64D2EB /* HealthKitStepService.swift */; };
 		FACBFAF9440977E130DFCBCA /* E2ETier4ScenarioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194DB5C00E94FFA4703C9557 /* E2ETier4ScenarioTests.swift */; };
 		FBB86D28D452C11AF356A979 /* E2ETier2BoundaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D17F2729E195CB6EAA5A69C /* E2ETier2BoundaryTests.swift */; };
 		FC0881EE1E733BCCFEF5E043 /* GrowthStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C5AC4E5815565853DA41D57 /* GrowthStage.swift */; };
+		D378C2AA52EA4CD2BFF84A21 /* HeroOutfit.swift in Sources */ = {isa = PBXBuildFile; fileRef = D378C2AA52EA4CD2BFF84A20 /* HeroOutfit.swift */; };
+		D378C2AA52EA4CD2BFF84A30 /* WardrobeUITests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D378C2AA52EA4CD2BFF84A31;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,9 +62,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		6EFB5FF2C5E94191AE4E1102 /* RabbitSprites */ = {isa = PBXFileReference; lastKnownFileType = folder; path = RabbitSprites; sourceTree = "<group>"; };
 		10949AD553AB48F2B70A41F8 /* AppAppearance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppAppearance.swift; sourceTree = "<group>"; };
 		0ADD24487CB4F27700EACF83 /* PetRigNode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetRigNode.swift; sourceTree = "<group>"; };
 		0C5AC4E5815565853DA41D57 /* GrowthStage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GrowthStage.swift; sourceTree = "<group>"; };
+		D378C2AA52EA4CD2BFF84A20 /* HeroOutfit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HeroOutfit.swift; sourceTree = "<group>"; };
 		0D8F4E2BEE2DDD8BC4BBB259DBF78394 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		194DB5C00E94FFA4703C9557 /* E2ETier4ScenarioTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = E2ETier4ScenarioTests.swift; sourceTree = "<group>"; };
 		32040493E0F52A573F492D5A /* StepSyncCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StepSyncCoordinatorTests.swift; sourceTree = "<group>"; };
@@ -90,9 +99,23 @@
 		E82E10461E96C22FEB9E7CF4F3141C76 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
 		EB4BC9F84621680F40EE9B4E /* PetRecord.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetRecord.swift; sourceTree = "<group>"; };
 		F3FD1F9BB4FDCC1FDD7E5691 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D378C2AA52EA4CD2BFF84A22 /* WalkToolsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WalkToolsView.swift; sourceTree = "<group>"; };
 		F6EA18425A59121D40897F15 /* CharacterRigNode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CharacterRigNode.swift; sourceTree = "<group>"; };
 		FB8B087590931AA3313B31D8027909AD /* PetWalkSmokeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetWalkSmokeTests.swift; sourceTree = "<group>"; };
 		FF0FCC263769386706976E2960504D83 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D378C2AA52EA4CD2BFF84A31 /* WardrobeUITests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WardrobeUITests.swift;
+			sourceTree = "<group>";
+		};
+		D378C2AA52EA4CD2BFF84A32 /* PetWalkUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = PetWalkUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -124,6 +147,7 @@
 			isa = PBXGroup;
 			children = (
 				FF0FCC263769386706976E2960504D83 /* Assets.xcassets */,
+				6EFB5FF2C5E94191AE4E1102 /* RabbitSprites */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -131,6 +155,7 @@
 		3C7EC6B103C1554536A0D332F23B4377 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				D378C2AA52EA4CD2BFF84A32 /* PetWalkUITests.xctest */,
 				47998C7EEF9323F9E28602FD1531E46D /* PetWalk.app */,
 				5681FFCCC74FD2D3106AFFC66532D454 /* PetWalkTests.xctest */,
 			);
@@ -152,6 +177,7 @@
 				5CEB8A9C15702255A90C3731 /* MainWalkView.swift */,
 				E0650C95A02FFF357BB529BC /* PetPickerSheet.swift */,
 				F3FD1F9BB4FDCC1FDD7E5691 /* SettingsView.swift */,
+				D378C2AA52EA4CD2BFF84A22 /* WalkToolsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -242,6 +268,7 @@
 		F2C29106FC58B7E0D07D4211994C000D = {
 			isa = PBXGroup;
 			children = (
+				D378C2AA52EA4CD2BFF84A33 /* PetWalkUITests */,
 				D896ACA804E437625C849F3122563E8F /* Frameworks */,
 				E242252319BA70D002BC169405D8A0DD /* PetWalk */,
 				AC59F931EA8032E1F81AB64FA32A7053 /* PetWalkTests */,
@@ -254,10 +281,17 @@
 			children = (
 				420AE8D0D1C9801C70C94102 /* AppState.swift */,
 				0C5AC4E5815565853DA41D57 /* GrowthStage.swift */,
+				D378C2AA52EA4CD2BFF84A20 /* HeroOutfit.swift */,
 				D49E099CA96299AF1D8C3CBA /* HolidayTheme.swift */,
 				EB4BC9F84621680F40EE9B4E /* PetRecord.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		D378C2AA52EA4CD2BFF84A33 /* PetWalkUITests */ = {
+			isa = PBXGroup;
+			children = (D378C2AA52EA4CD2BFF84A31,);
+			path = PetWalkUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -298,6 +332,17 @@
 			productReference = 47998C7EEF9323F9E28602FD1531E46D /* PetWalk.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D378C2AA52EA4CD2BFF84A34 /* PetWalkUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D378C2AA52EA4CD2BFF84A36;
+			buildPhases = (D378C2AA52EA4CD2BFF84A35,);
+			buildRules = ();
+			dependencies = (D378C2AA52EA4CD2BFF84A39,);
+			name = PetWalkUITests;
+			productName = PetWalkUITests;
+			productReference = D378C2AA52EA4CD2BFF84A32;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -307,6 +352,7 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
+					D378C2AA52EA4CD2BFF84A34 = { TestTargetID = 471F236C160B16B1150A17A43324E8BD; };
 					0819ACF834DB34CF12A1C07BA0F44A0C = {
 						CreatedOnToolsVersion = 27.0;
 						ProvisioningStyle = Automatic;
@@ -337,6 +383,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				D378C2AA52EA4CD2BFF84A34 /* PetWalkUITests */,
 				471F236C160B16B1150A17A43324E8BD /* PetWalk */,
 				0819ACF834DB34CF12A1C07BA0F44A0C /* PetWalkTests */,
 			);
@@ -349,6 +396,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7A4D496A13B05401DB56F933F34C8E56 /* Assets.xcassets in Resources */,
+				6EFB5FF2C5E94191AE4E1101 /* RabbitSprites in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -388,6 +436,7 @@
 				3D321B930354E59B76719090 /* AppState.swift in Sources */,
 				B43537D5209253CC4CC327A1 /* CharacterRigNode.swift in Sources */,
 				FC0881EE1E733BCCFEF5E043 /* GrowthStage.swift in Sources */,
+				D378C2AA52EA4CD2BFF84A21 /* HeroOutfit.swift in Sources */,
 				F84945A7425D7D8FF8C0FBFA /* HealthKitStepService.swift in Sources */,
 				8696465F42599D6C518C9311 /* HolidayTheme.swift in Sources */,
 				6573EB51E8521C30E035D1B1 /* MainWalkView.swift in Sources */,
@@ -397,10 +446,17 @@
 				54B34F92B92E8A90045D70A3 /* PetRigNode.swift in Sources */,
 				A844C3350AD7D54484D1CB2622A33DB5 /* PetWalkApp.swift in Sources */,
 				F3281BC0960D765ACF372523 /* SettingsView.swift in Sources */,
+				D378C2AA52EA4CD2BFF84A23 /* WalkToolsView.swift in Sources */,
 				0E4847CC20FE4767B1FE431E /* AppAppearance.swift in Sources */,
 				EDA791BE2678709ACC4D1B4E /* StepSyncCoordinator.swift in Sources */,
 				D0161596476B3553A7186DE3 /* WalkScene.swift in Sources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D378C2AA52EA4CD2BFF84A35 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D378C2AA52EA4CD2BFF84A30,);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -411,6 +467,11 @@
 			name = PetWalk;
 			target = 471F236C160B16B1150A17A43324E8BD /* PetWalk */;
 			targetProxy = 1254C2EA5C723FAF22BC7756950BF57D /* PBXContainerItemProxy */;
+		};
+		D378C2AA52EA4CD2BFF84A39 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 471F236C160B16B1150A17A43324E8BD;
+			targetProxy = 1254C2EA5C723FAF22BC7756950BF57D;
 		};
 /* End PBXTargetDependency section */
 
@@ -611,6 +672,38 @@
 			};
 			name = Debug;
 		};
+		D378C2AA52EA4CD2BFF84A37 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4FUP9CYBBB;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petwalk.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PetWalk;
+			};
+			name = Debug;
+		};
+		D378C2AA52EA4CD2BFF84A38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4FUP9CYBBB;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.petwalk.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PetWalk;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -638,6 +731,12 @@
 				827642C6BBF962D1D6E04AAEF19DF699 /* Debug */,
 				22C3B8D1C5CC7EABF6501A18C65BFA61 /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D378C2AA52EA4CD2BFF84A36 /* Build configuration list for PBXNativeTarget "PetWalkUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (D378C2AA52EA4CD2BFF84A37, D378C2AA52EA4CD2BFF84A38,);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};

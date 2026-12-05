@@ -6,8 +6,7 @@ import CoreMotion
 
 enum MotionState: String, CaseIterable, Sendable {
     case idle
-    case walk
-    case run
+    case moving
 }
 
 struct MotionSample: Equatable, Sendable {
@@ -51,15 +50,8 @@ final class MotionStateService {
         #endif
     }
 
-    nonisolated static func mapActivity(stationary: Bool, walking: Bool, running: Bool) -> MotionState {
-        if running {
-            return .run
-        }
-        if walking {
-            return .walk
-        }
-        _ = stationary
-        return .idle
+    nonisolated static func mapActivity(walking: Bool, running: Bool) -> MotionState {
+        walking || running ? .moving : .idle
     }
 
     @discardableResult
@@ -70,7 +62,7 @@ final class MotionStateService {
         lastProcessedTimestamp = date
 
         switch rawState {
-        case .walk, .run:
+        case .moving:
             pendingIdleStartDate = nil
             currentState = rawState
             return currentState
@@ -116,7 +108,6 @@ final class MotionStateService {
         manager.startActivityUpdates(to: queue) { [weak self] activity in
             guard let activity else { return }
             let mapped = Self.mapActivity(
-                stationary: activity.stationary,
                 walking: activity.walking,
                 running: activity.running
             )
